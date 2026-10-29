@@ -1,14 +1,36 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import Products from "./pages/Products";
+import { useState, useEffect } from 'react';
+import Navbar from "./components/Navbar";
+import Sidebar from "./components/Sidebar";
+import { Outlet } from "react-router-dom";
 
 function App() {
+  const [darkMode, setDarkMode] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", darkMode);
+  }, [darkMode]);
+
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Navigate to="/dashboard/products" replace />} />
-        <Route path="/dashboard/products" element={<Products />} />
-      </Routes>
-    </BrowserRouter>
+    <div className="min-h-screen bg-[var(--page-bg)] text-[var(--page-text)] transition-colors">
+      <Navbar
+        darkMode={darkMode}
+        setDarkMode={setDarkMode}
+        onMenuClick={() => setSidebarOpen((prev) => !prev)}
+      />
+
+      <div className="flex items-start">
+        <Sidebar
+          darkMode={darkMode}
+          sidebarOpen={sidebarOpen}
+          setSidebarOpen={setSidebarOpen}
+        />
+
+        <main className="min-w-0 flex-1 p-4 sm:p-6">
+          <Outlet />
+        </main>
+      </div>
+    </div>
   );
 }
 
