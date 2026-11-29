@@ -21,11 +21,7 @@ import {
   TrendingUp,
   X,
 } from "lucide-react";
-import {
-  deleteProduct,
-  getApiErrorMessage,
-  getProducts,
-} from "../services/api.js";
+import { deleteProduct, getApiErrorMessage, getProducts } from "../api/products.api.js";
 
 /* ---------- Constants ---------- */
 

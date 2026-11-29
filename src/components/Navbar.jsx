@@ -1,9 +1,24 @@
 import React from "react";
 import { Menu, Bell, Sun, Moon, LogOut } from "lucide-react";
-import { useAuth } from '../context/AuthContext';
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+import { useTheme } from "../context/ThemeContext";
 
-function Navbar({ darkMode, setDarkMode, onMenuClick }) {
-  const {  logout, user } = useAuth();
+function Navbar({ onMenuClick }) {
+  const { logout, user } = useAuth() || {};
+  const navigate = useNavigate();
+  const { darkMode, setDarkMode } = useTheme();
+
+  const handleLogout = (e) => {
+    e.preventDefault();
+    console.log("Logging out...");
+    if (logout) {
+      logout();
+    }
+    localStorage.clear();
+    // window.location.replace("/login");
+    navigate("/login");
+  };
 
   return (
     <header className="sticky top-0 z-50 flex h-16 items-center justify-between gap-2 bg-emerald-600 px-3 text-white shadow-md sm:px-6">
@@ -21,9 +36,7 @@ function Navbar({ darkMode, setDarkMode, onMenuClick }) {
         </div>
 
         <div className="min-w-0">
-          <h1 className="truncate text-lg font-bold sm:text-xl">
-            Nexora
-          </h1>
+          <h1 className="truncate text-lg font-bold sm:text-xl">Nexora</h1>
           <p className="hidden text-xs text-emerald-50 sm:block">
             Admin Dashboard
           </p>
@@ -48,21 +61,21 @@ function Navbar({ darkMode, setDarkMode, onMenuClick }) {
 
         <div className="hidden items-center gap-2 sm:flex">
           <div className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-100 font-semibold text-emerald-800">
-            {user?.name ? user.name[0].toUpperCase() : 'A'}
+            {user?.username ? user.username[0].toUpperCase() : "A"}
           </div>
           <div className="flex flex-col text-left">
-                <span className="text-xs font-bold text-slate-800 uppercase leading-none">
-                {user?.role || 'ADMIN'}
-                </span>
-                <span className="text-[10px] text-slate-400 leading-tight mt-0.5">
-                Admin
-                </span>
-            </div>
+            <span className="text-xs font-bold text-white uppercase leading-none">
+              {user?.role || "ADMIN"}
+            </span>
+            <span className="text-[10px] text-emerald-100 leading-tight mt-0.5">
+             {user?.username ? user.username: ""}
+            </span>
+          </div>
         </div>
-        
 
         <button
-          onClick={logout}
+          type="button"
+          onClick={handleLogout}
           aria-label="Logout"
           className="rounded-lg p-2 transition hover:bg-white/15"
         >
