@@ -239,10 +239,13 @@ export default function AddProduct() {
         productData.append("tags[]", tag);
       });
 
-      const response = await createProduct(productData);
-      const result = response.data;
+      // const response = await createProduct(productData);
+      // const result = response.data;
 
-      setMessage(result.message || "Product created successfully!");
+      // setMessage(result.message || "Product created successfully!");
+       await createProduct(productData);
+
+      setMessage("Product created successfully!");
 
       images.forEach(({ url }) => URL.revokeObjectURL(url));
 
