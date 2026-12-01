@@ -1,17 +1,31 @@
-@import "tailwindcss";
-:root {
-  color-scheme: light;
-  --page-bg: #f8fafc;
-  --page-text: #111827;
-  --card-bg: #ffffff;
-  --card-border: #e5e7eb;
 
+@import "tailwindcss";
+
+/* Official Team Colors */
+@theme {
+  --color-deep-emerald: #123C35;
+  --color-emerald-green: #187A63;
+  --color-mint-mist: #E9F5EF;
+  --color-warm-cream: #FFFDF7;
+  --color-soft-gold: #D6A85C;
 }
 
+/* Light Mode */
+:root {
+  color-scheme: light;
+
+  --page-bg: #FFFDF7;
+  --page-text: #123C35;
+  --card-bg: #FFFDF7;
+  --card-border: #E9F5EF;
+}
+
+/* Dark Mode */
 html.dark {
   color-scheme: dark;
-  --page-bg: #030712;
-  --page-text: #f9fafb;
-  --card-bg: #111827;
-  --card-border: #374151;
+
+  --page-bg: #123C35;
+  --page-text: #FFFDF7;
+  --card-bg: #123C35;
+  --card-border: #187A63;
 }
