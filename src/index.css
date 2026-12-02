@@ -1,69 +1,58 @@
-/* @import "tailwindcss";
-:root {
-  color-scheme: light;
-  --page-bg: #f8fafc;
-  --page-text: #111827;
-  --card-bg: #ffffff;
-  --card-border: #e5e7eb;
-
-}
-
-html.dark {
-  color-scheme: dark;
-  --page-bg: #030712;
-  --page-text: #f9fafb;
-  --card-bg: #111827;
- 026 --card-border: #374151;
-} */
-
-
 
 @import "tailwindcss";
 
+/* Enable dark mode using the .dark class */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Official Team Colors */
+@theme {
+  --color-deep-emerald: #123C35;
+  --color-emerald-green: #187A63;
+  --color-mint-mist: #E9F5EF;
+  --color-warm-cream: #FFFDF7;
+  --color-soft-gold: #D6A85C;
+}
+
+/* Light Mode */
 :root {
-  /* Brand Colors */
+  color-scheme: light;
+
   --deep-emerald: #123C35;
   --emerald-green: #187A63;
   --mint-mist: #E9F5EF;
   --warm-cream: #FFFDF7;
   --soft-gold: #D6A85C;
 
-  /* General */
-  --page-bg: var(--warm-cream);
-  --page-text: #1f2937;
+  --page-bg: #FFFDF7;
+  --page-text: #123C35;
   --muted-text: #64748b;
 
-
-  /* Cards */
   --card-bg: #ffffff;
-  --card-border: #e5e7eb;
+  --card-border: #E9F5EF;
 
-  /* Sidebar */
-  --sidebar-bg: var(--warm-cream);
+  --sidebar-bg: #FFFDF7;
   --sidebar-text: #374151;
 
-  /* Navbar */
-  --navbar-bg: var(--emerald-green);
+  --navbar-bg: #187A63;
   --navbar-text: #ffffff;
 
-  /* Buttons */
-  --primary-btn: var(--emerald-green);
+  --primary-btn: #187A63;
   --primary-btn-hover: #146b58;
 
-  /* Accent */
-  --accent: var(--soft-gold);
+  --accent: #D6A85C;
 
-  /* Status */
   --success: #187A63;
   --warning: #D6A85C;
   --danger: #dc2626;
 }
 
-.dark {
+/* Dark Mode */
+html.dark {
+  color-scheme: dark;
+
   --page-bg: #123C35;
   --page-text: #FFFDF7;
   --muted-text: #cbd5e1;
-
 
   --card-bg: #17483d;
   --card-border: #2a6155;
@@ -84,6 +73,7 @@ html.dark {
   --danger: #f87171;
 }
 
+/* Global Styles */
 body {
   background-color: var(--page-bg);
   color: var(--page-text);
