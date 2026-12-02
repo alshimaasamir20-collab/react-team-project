@@ -1,4 +1,4 @@
-@import "tailwindcss";
+/* @import "tailwindcss";
 :root {
   color-scheme: light;
   --page-bg: #f8fafc;
@@ -13,5 +13,81 @@ html.dark {
   --page-bg: #030712;
   --page-text: #f9fafb;
   --card-bg: #111827;
-  --card-border: #374151;
+ 026 --card-border: #374151;
+} */
+
+
+
+@import "tailwindcss";
+
+:root {
+  /* Brand Colors */
+  --deep-emerald: #123C35;
+  --emerald-green: #187A63;
+  --mint-mist: #E9F5EF;
+  --warm-cream: #FFFDF7;
+  --soft-gold: #D6A85C;
+
+  /* General */
+  --page-bg: var(--warm-cream);
+  --page-text: #1f2937;
+  --muted-text: #64748b;
+
+
+  /* Cards */
+  --card-bg: #ffffff;
+  --card-border: #e5e7eb;
+
+  /* Sidebar */
+  --sidebar-bg: var(--warm-cream);
+  --sidebar-text: #374151;
+
+  /* Navbar */
+  --navbar-bg: var(--emerald-green);
+  --navbar-text: #ffffff;
+
+  /* Buttons */
+  --primary-btn: var(--emerald-green);
+  --primary-btn-hover: #146b58;
+
+  /* Accent */
+  --accent: var(--soft-gold);
+
+  /* Status */
+  --success: #187A63;
+  --warning: #D6A85C;
+  --danger: #dc2626;
+}
+
+.dark {
+  --page-bg: #123C35;
+  --page-text: #FFFDF7;
+  --muted-text: #cbd5e1;
+
+
+  --card-bg: #17483d;
+  --card-border: #2a6155;
+
+  --sidebar-bg: #123C35;
+  --sidebar-text: #E9F5EF;
+
+  --navbar-bg: #187A63;
+  --navbar-text: #FFFDF7;
+
+  --primary-btn: #187A63;
+  --primary-btn-hover: #209579;
+
+  --accent: #D6A85C;
+
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #f87171;
+}
+
+body {
+  background-color: var(--page-bg);
+  color: var(--page-text);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
