@@ -4,11 +4,16 @@ import { updateUser } from "../api/users.api";
 import { sendOtp, verifyOtp } from "../api/auth.api";
 import { useTheme } from "../context/ThemeContext";
 import { Sun, Moon, LogOut } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+
+
+
 
 function Settings() {
   const { darkMode, setDarkMode } = useTheme();
+  const navigate = useNavigate();
 
-  const { user, updateUser: updateAuthUser } = useAuth();
+  const { user, updateUser: updateAuthUser,logout } = useAuth();
 
   const [userData, setUserData] = useState({
     id: "",
@@ -115,16 +120,29 @@ function Settings() {
     }
   };
 
+  const handleLogout = (e) => {
+    e.preventDefault();
+    console.log("Logging out...");
+    if (logout) {
+      logout();
+    }
+    localStorage.clear();
+    // window.location.replace("/login");
+    navigate("/login");
+  };
+
+
   return (
-    <div className="text-[var(--page-text)">
-      <div className="rounded-2xl shadow-md p-6 bg-[var(--card-bg)] ">
+    <div className="text-[var(--page-text)]">
+      <div
+        className="rounded-2xl shadow-md p-6 bg-[var(--card-bg)] 
+border-[var(--card-border)] "
+      >
         <h1 className="text-2xl font-bold mb-6 ">Profile</h1>
 
         <form className="space-y-5" onSubmit={handleProfileSubmit}>
           <div>
-            <label className="block mb-2 text-sm font-medium text-slate-700">
-              User Name
-            </label>
+            <label className="block mb-2 text-sm font-medium">User Name</label>
 
             <input
               type="text"
@@ -140,9 +158,7 @@ function Settings() {
           </div>
 
           <div>
-            <label className="block mb-2 text-sm font-medium text-slate-700">
-              Email
-            </label>
+            <label className="block mb-2 text-sm font-medium">Email</label>
 
             <input
               type="email"
@@ -158,9 +174,7 @@ function Settings() {
           </div>
 
           <div>
-            <label className="block mb-2 text-sm font-medium text-slate-700">
-              Phone
-            </label>
+            <label className="block mb-2 text-sm font-medium">Phone</label>
 
             <input
               type="number"
@@ -177,21 +191,19 @@ function Settings() {
 
           <button
             type="submit"
-            className="bg-emerald-600 text-white px-6 py-3 rounded-lg hover:bg-[#0f2f2a] transition"
+            className="bg-[var(--primary-btn)] text-white px-6 py-3 rounded-lg transition hover:bg-[var(--primary-btn-hover)]"
           >
             Save Changes
           </button>
         </form>
       </div>
 
-      <div className=" rounded-2xl shadow-md p-6 mt-6 bg-[var(--card-bg)]">
-        <h2 className="text-2xl font-bold mb-6 --page-text ">Security</h2>
+      <div className=" rounded-2xl shadow-md p-6 mt-6 bg-[var(--card-bg)]  border-[var(--card-border)]">
+        <h2 className="text-2xl font-bold mb-6">Security</h2>
 
         <form onSubmit={handleChangePassword} className="space-y-4">
           <div>
-            <label className="block mb-2 text-sm font-medium text-slate-700">
-              Email
-            </label>
+            <label className="block mb-2 text-sm font-medium">Email</label>
 
             <input
               type="email"
@@ -209,15 +221,13 @@ function Settings() {
           <button
             type="button"
             onClick={handleSendOtp}
-            className="bg-orange-500 text-white px-4 py-2 rounded-lg hover:bg-orange-600"
+            className="bg-[var(--soft-gold)] text-[var(--deep-emerald)] px-4 py-2 rounded-lg font-semibold hover:brightness-95 transition"
           >
             Send OTP
           </button>
 
           <div>
-            <label className="block mb-2 text-sm font-medium text-slate-700">
-              OTP Code
-            </label>
+            <label className="block mb-2 text-sm font-medium">OTP Code</label>
 
             <input
               type="text"
@@ -233,7 +243,7 @@ function Settings() {
           </div>
 
           <div>
-            <label className="block mb-2 text-sm font-medium text-slate-700">
+            <label className="block mb-2 text-sm font-medium">
               New Password
             </label>
 
@@ -252,7 +262,7 @@ function Settings() {
           </div>
 
           <div>
-            <label className="block mb-2 text-sm font-medium text-slate-700">
+            <label className="block mb-2 text-sm font-medium ">
               Confirm Password
             </label>
 
@@ -272,23 +282,23 @@ function Settings() {
 
           <button
             type="submit"
-            className="bg-emerald-600 text-white px-6 py-3 rounded-lg hover:bg-[#0f2f2a] transition"
+            className=" bg-[var(--primary-btn)] text-white px-6 py-3 rounded-lg transition hover:bg-[var(--primary-btn-hover)]"
           >
             Change Password
           </button>
         </form>
       </div>
 
-      <div className=" rounded-2xl shadow-md p-6 mt-6 bg-[var(--card-bg)]">
-        <h2 className="text-2xl font-bold mb-6 ">
-          Notifications
-        </h2>
+      <div className=" rounded-2xl shadow-md p-6 mt-6 bg-[var(--card-bg)]  border-[var(--card-border)]" >
+        <h2 className="text-2xl font-bold mb-6 ">Notifications</h2>
 
         <div className="space-y-4">
           <label className="flex items-center justify-between">
             <div>
               <p className="font-medium">Email Notifications</p>
-              <p className="text-sm text-slate-500">Receive updates by email</p>
+              <p className="text-sm text-[var(--muted-text)]">
+                Receive updates by email
+              </p>
             </div>
 
             <input
@@ -307,7 +317,7 @@ function Settings() {
           <label className="flex items-center justify-between">
             <div>
               <p className="font-medium">Order Notifications</p>
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-[var(--muted-text)]">
                 Notify me when orders are placed
               </p>
             </div>
@@ -328,7 +338,7 @@ function Settings() {
           <label className="flex items-center justify-between">
             <div>
               <p className="font-medium">Product Updates</p>
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-[var(--muted-text)]">
                 Receive product update alerts
               </p>
             </div>
@@ -347,11 +357,11 @@ function Settings() {
           </label>
         </div>
       </div>
-      <div className="flex items-center justify-between rounded-2xl shadow-md p-6 mt-6 bg-[var(--card-bg)]">
+      <div className="flex items-center justify-between rounded-2xl shadow-md p-6 mt-6 bg-[var(--card-bg)] border-[var(--card-border)]">
         <div>
           <h3 className="font-bold ">Dark Mode</h3>
 
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-[var(--muted-text)]">
             Switch between light and dark theme
           </p>
         </div>
@@ -367,6 +377,28 @@ function Settings() {
           {darkMode ? <Sun size={20} /> : <Moon size={20} />}
         </button>
       </div>
+
+ <div className="flex items-center justify-between rounded-2xl shadow-md p-6 mt-6 bg-[var(--card-bg)] border-[var(--card-border)]">
+        <div>
+          <h3 className="font-bold ">Logout</h3>
+
+          <p className="text-sm text-[var(--muted-text)]">
+            Securely sign out and access a different account.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={handleLogout}
+          aria-label="Logout"
+          className={`flex h-11 w-11 items-center justify-center rounded-full transition ${
+            darkMode
+          }`}
+        >
+          <LogOut size={20} />
+        </button>
+      </div>
+
     </div>
   );
 }

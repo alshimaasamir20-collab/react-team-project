@@ -6,102 +6,110 @@ import {
   CalendarDays,
   Trophy,
   Users,
+  TrendingUp,
+  Package,
+  RefreshCw,
 } from "lucide-react";
 
 import { useAuth } from "../context/AuthContext";
 import useDashboardData from "../hooks/useDashboardData";
 
 // ==========================================
-// 1. ORDER STATUS CONFIGURATION
+// COLORS
 // ==========================================
 
 const statusConfig = [
-  {
-    title: "Pending",
-    key: "pending",
-    color: "bg-soft-gold",
-  },
-  {
-    title: "Processing",
-    key: "processing",
-    color: "bg-emerald-green",
-  },
-  {
-    title: "Confirmed",
-    key: "confirmed",
-    color: "bg-soft-gold",
-  },
-  {
-    title: "Shipped",
-    key: "shipped",
-    color: "bg-mint-mist",
-  },
-  {
-    title: "Delivered",
-    key: "delivered",
-    color: "bg-emerald-green",
-  },
-  {
-    title: "Cancelled",
-    key: "cancelled",
-    color: "bg-soft-gold",
-  },
+  { title: "Pending", key: "pending", color: "bg-[#D6A85C]" },
+  { title: "Processing", key: "processing", color: "bg-[#8DD9BE]" },
+  { title: "Confirmed", key: "confirmed", color: "bg-[#D6A85C]" },
+  { title: "Shipped", key: "shipped", color: "bg-[#B8D5CC]" },
+  { title: "Delivered", key: "delivered", color: "bg-[#8DD9BE]" },
+  { title: "Cancelled", key: "cancelled", color: "bg-[#D6A85C]" },
 ];
 
+const panelStyle = `
+  min-w-0 rounded-2xl
+  border border-[#24564C]
+  bg-[#0D2D29]
+  p-4 sm:p-5
+  shadow-lg
+  transition-all duration-300
+  hover:border-[#8DD9BE]/40
+`;
+
+const headingText = "text-[#E9F5EF]";
+const secondaryText = "text-[#B8D5CC]";
+const goldText = "text-[#D6A85C]";
+
 // ==========================================
-// 2. STATS CARDS
+// 1. STATS CARDS
 // ==========================================
 
 function StatsCards({ stats }) {
   return (
-    <section className="grid w-full min-w-0 grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
+    <section className="grid w-full min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
 
-      {stats.map((stat) => (
+      {stats.map((stat, index) => (
         <article
           key={stat.title}
           className="
-            flex min-w-0 min-h-[76px]
-            items-center justify-between
-            rounded-xl
-            border border-emerald-green/30
-            bg-emerald-green/20
-            p-3
-            transition-all duration-300
-            hover:border-soft-gold/40
-            hover:bg-emerald-green/30
-            hover:shadow-lg
+            group relative overflow-hidden
+            rounded-2xl border border-[#24564C]
+            bg-[#0D2D29] p-5
+            shadow-md transition-all duration-300
+            hover:-translate-y-1
+            hover:border-[#8DD9BE]/60
+            hover:shadow-xl
           "
         >
+          <div className="
+            absolute -right-10 -top-10
+            h-32 w-32 rounded-full
+            bg-[#17433B]/70 blur-3xl
+            transition-all group-hover:bg-[#8DD9BE]/15
+          " />
 
-          <div className="min-w-0">
+          <div className="relative flex items-start justify-between gap-3">
 
-            <p className="text-[10px] font-medium text-mint-mist">
-              {stat.title}
-            </p>
+            <div className="min-w-0">
 
-            <h2 className="mt-1 break-words text-base font-bold text-warm-cream">
-              {stat.value}
-            </h2>
+              <p className={`text-xs font-medium ${secondaryText}`}>
+                {stat.title}
+              </p>
 
-            <p className="mt-1 text-[9px] text-mint-mist/60">
-              {stat.description}
-            </p>
+              <h2 className={`mt-3 break-words text-2xl font-extrabold ${headingText}`}>
+                {stat.value}
+              </h2>
+
+              <p className={`mt-2 text-[11px] ${secondaryText}`}>
+                {stat.description}
+              </p>
+
+            </div>
+
+            <div className="
+              flex h-12 w-12 shrink-0
+              items-center justify-center
+              rounded-xl border border-[#8DD9BE]/30
+              bg-[#123C35] text-[#D6A85C]
+              transition-all duration-300
+              group-hover:scale-110
+              group-hover:bg-[#17433B]
+            ">
+              {stat.icon}
+            </div>
 
           </div>
 
-          <div
-            className="
-              ml-2 flex h-9 w-9 shrink-0
-              items-center justify-center
-              rounded-xl
-              border border-soft-gold/30
-              bg-deep-emerald
-              text-soft-gold
-              transition-transform duration-300
-              hover:scale-110
-            "
-          >
-            {stat.icon}
+          <div className="mt-5 h-1.5 w-full overflow-hidden rounded-full bg-[#173D37]">
+            <div
+              className={`h-full rounded-full ${
+                index % 2 === 0 ? "bg-[#8DD9BE]" : "bg-[#D6A85C]"
+              }`}
+              style={{
+                width: `${[85, 65, 90, 70, 75, 80][index]}%`,
+              }}
+            />
           </div>
 
         </article>
@@ -112,34 +120,34 @@ function StatsCards({ stats }) {
 }
 
 // ==========================================
-// 3. ORDER STATUS
+// 2. ORDER STATUS
 // ==========================================
 
 function OrderStatus({ orderStatuses }) {
   return (
-    <section
-      className="
-        min-w-0 rounded-xl
-        border border-emerald-green/30
-        bg-emerald-green/20
-        p-4
-        shadow-md
-      "
-    >
+    <section className={panelStyle}>
 
-      <div className="mb-5">
+      <div className="mb-6">
 
-        <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-soft-gold">
-          Orders Overview
-        </p>
+        <div className="mb-2 flex items-center gap-2">
+          <div className="h-2 w-2 rounded-full bg-[#D6A85C]" />
 
-        <h2 className="mt-1 text-base font-bold text-warm-cream">
+          <p className={`text-[10px] font-bold uppercase tracking-[0.25em] ${goldText}`}>
+            Orders Overview
+          </p>
+        </div>
+
+        <h2 className={`text-xl font-bold ${headingText}`}>
           Order Status
         </h2>
 
+        <p className={`mt-1 text-xs ${secondaryText}`}>
+          Track your store orders and their progress.
+        </p>
+
       </div>
 
-      <div className="space-y-4">
+      <div className="space-y-5">
 
         {orderStatuses.map((status) => (
 
@@ -147,26 +155,34 @@ function OrderStatus({ orderStatuses }) {
 
             <div className="mb-2 flex items-center justify-between gap-3">
 
-              <span className="text-[11px] font-bold text-warm-cream">
+              <span className={`text-sm font-semibold ${headingText}`}>
                 {status.title}
               </span>
 
-              <span className="text-[11px] font-bold text-soft-gold">
+              <span className={`text-sm font-bold ${goldText}`}>
                 {status.value}
               </span>
 
             </div>
 
-            <div className="h-[6px] w-full overflow-hidden rounded-full bg-deep-emerald/80">
+            <div className="h-2 w-full overflow-hidden rounded-full bg-[#173D37]">
 
               <div
-                className={`h-full rounded-full transition-all duration-700 ${status.color}`}
+                className={`
+                  h-full rounded-full
+                  transition-all duration-700
+                  ${status.color}
+                `}
                 style={{
                   width: `${status.percentage}%`,
                 }}
               />
 
             </div>
+
+            <p className={`mt-1 text-right text-[10px] ${secondaryText}`}>
+              {status.percentage.toFixed(1)}%
+            </p>
 
           </div>
 
@@ -179,7 +195,7 @@ function OrderStatus({ orderStatuses }) {
 }
 
 // ==========================================
-// 4. BEST SELLERS
+// 3. BEST SELLERS
 // ==========================================
 
 function BestSellers({ products }) {
@@ -192,58 +208,75 @@ function BestSellers({ products }) {
   );
 
   const colors = [
-    "bg-emerald-green",
-    "bg-soft-gold",
-    "bg-mint-mist/80",
-    "bg-emerald-green",
-    "bg-soft-gold",
+    "bg-[#8DD9BE]",
+    "bg-[#D6A85C]",
+    "bg-[#B8D5CC]",
+    "bg-[#4FAE91]",
+    "bg-[#D6A85C]",
   ];
 
   return (
-    <section
-      className="
-        min-w-0 rounded-xl
-        border border-emerald-green/30
-        bg-emerald-green/20
-        p-4
-        shadow-md
-      "
-    >
+    <section className={panelStyle}>
 
-      <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-soft-gold">
-        Best Sellers
-      </p>
+      <div className="mb-6">
 
-      <h2 className="mt-1 text-base font-semibold text-warm-cream">
-        Top products
-      </h2>
+        <div className="mb-2 flex items-center gap-2">
+          <Trophy size={15} className={goldText} />
 
-      <div className="mt-5 space-y-4">
+          <p className={`text-[10px] font-bold uppercase tracking-[0.25em] ${goldText}`}>
+            Best Sellers
+          </p>
+        </div>
+
+        <h2 className={`text-xl font-bold ${headingText}`}>
+          Top Products
+        </h2>
+
+        <p className={`mt-1 text-xs ${secondaryText}`}>
+          Your most popular products by sales.
+        </p>
+
+      </div>
+
+      <div className="space-y-5">
 
         {products.map((product, index) => (
 
           <div
             key={product._id}
             className="
-              rounded-lg p-1
-              transition-colors duration-300
-              hover:bg-emerald-green/20
+              rounded-xl p-2
+              transition-all duration-300
+              hover:bg-[#17433B]
             "
           >
 
-            <div className="mb-2 flex items-center justify-between gap-2">
+            <div className="mb-2 flex items-center justify-between gap-3">
 
-              <p className="min-w-0 truncate text-[10px] font-medium text-mint-mist">
-                {product.name}
-              </p>
+              <div className="flex min-w-0 items-center gap-3">
 
-              <span className="shrink-0 text-[9px] text-mint-mist/70">
+                <div className="
+                  flex h-8 w-8 shrink-0
+                  items-center justify-center
+                  rounded-lg bg-[#123C35]
+                  text-xs font-bold text-[#D6A85C]
+                ">
+                  {index + 1}
+                </div>
+
+                <p className={`min-w-0 truncate text-sm font-semibold ${headingText}`}>
+                  {product.name}
+                </p>
+
+              </div>
+
+              <span className={`shrink-0 text-xs font-medium ${secondaryText}`}>
                 {product.totalSold} sold
               </span>
 
             </div>
 
-            <div className="h-[6px] w-full overflow-hidden rounded-full bg-deep-emerald/80">
+            <div className="ml-11 h-2 overflow-hidden rounded-full bg-[#173D37]">
 
               <div
                 className={`
@@ -265,11 +298,9 @@ function BestSellers({ products }) {
         ))}
 
         {products.length === 0 && (
-
-          <p className="py-5 text-center text-xs text-mint-mist/60">
+          <p className={`py-8 text-center text-sm ${secondaryText}`}>
             No products available yet.
           </p>
-
         )}
 
       </div>
@@ -279,7 +310,7 @@ function BestSellers({ products }) {
 }
 
 // ==========================================
-// 5. RECENT ORDERS
+// 4. RECENT ORDERS
 // ==========================================
 
 function RecentOrders({ recentOrders }) {
@@ -287,75 +318,83 @@ function RecentOrders({ recentOrders }) {
   const statusColors = {
 
     pending:
-      "bg-soft-gold/20 text-soft-gold",
+      "bg-[#D6A85C]/15 text-[#D6A85C] border-[#D6A85C]/30",
 
     processing:
-      "bg-emerald-green/20 text-mint-mist",
+      "bg-[#8DD9BE]/15 text-[#8DD9BE] border-[#8DD9BE]/30",
 
     confirmed:
-      "bg-mint-mist/15 text-mint-mist",
+      "bg-[#8DD9BE]/15 text-[#8DD9BE] border-[#8DD9BE]/30",
 
     shipped:
-      "bg-emerald-green/20 text-mint-mist",
+      "bg-[#B8D5CC]/15 text-[#B8D5CC] border-[#24564C]",
 
     delivered:
-      "bg-emerald-green/20 text-mint-mist",
+      "bg-[#8DD9BE]/15 text-[#8DD9BE] border-[#8DD9BE]/30",
 
     cancelled:
-      "bg-soft-gold/20 text-soft-gold",
+      "bg-[#D6A85C]/15 text-[#D6A85C] border-[#D6A85C]/30",
 
   };
 
   return (
-    <section
-      className="
-        w-full min-w-0 rounded-xl
-        border border-emerald-green/30
-        bg-emerald-green/20
-        p-4
-        shadow-md
-      "
-    >
+    <section className={panelStyle}>
 
-      <div className="mb-5">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
 
-        <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-soft-gold">
-          Recent Orders
-        </p>
+        <div>
 
-        <h2 className="mt-1 text-base font-semibold text-warm-cream">
-          Latest transactions
-        </h2>
+          <div className="mb-2 flex items-center gap-2">
+
+            <ShoppingCart size={15} className={goldText} />
+
+            <p className={`text-[10px] font-bold uppercase tracking-[0.25em] ${goldText}`}>
+              Recent Orders
+            </p>
+
+          </div>
+
+          <h2 className={`text-xl font-bold ${headingText}`}>
+            Latest Transactions
+          </h2>
+
+          <p className={`mt-1 text-xs ${secondaryText}`}>
+            Overview of your latest customer orders.
+          </p>
+
+        </div>
+
+        <div className="
+          rounded-xl border border-[#24564C]
+          bg-[#123C35] px-4 py-2
+          text-xs font-semibold text-[#8DD9BE]
+        ">
+          {recentOrders?.length ?? 0} Orders
+        </div>
 
       </div>
 
       <div className="w-full overflow-x-auto">
 
-        <table className="w-full min-w-[600px] text-left">
+        <table className="w-full min-w-[650px] text-left">
 
           <thead>
 
-            <tr className="border-b border-emerald-green/30 text-[10px] text-mint-mist">
+            <tr className="
+              border-b border-[#173D37]
+              text-[11px] font-bold uppercase
+              tracking-wider text-[#B8D5CC]
+            ">
 
-              <th className="px-3 py-3 font-semibold">
-                Order ID
-              </th>
+              <th className="px-4 py-4">Order ID</th>
 
-              <th className="px-3 py-3 font-semibold">
-                Customer
-              </th>
+              <th className="px-4 py-4">Customer</th>
 
-              <th className="px-3 py-3 font-semibold">
-                Product
-              </th>
+              <th className="px-4 py-4">Product</th>
 
-              <th className="px-3 py-3 font-semibold">
-                Amount
-              </th>
+              <th className="px-4 py-4">Amount</th>
 
-              <th className="px-3 py-3 font-semibold">
-                Status
-              </th>
+              <th className="px-4 py-4">Status</th>
 
             </tr>
 
@@ -376,24 +415,23 @@ function RecentOrders({ recentOrders }) {
                 <tr
                   key={order._id}
                   className="
-                    border-b border-emerald-green/20
-                    text-[10px]
-                    transition-colors duration-300
-                    hover:bg-emerald-green/20
+                    border-b border-[#173D37]
+                    text-xs transition-colors duration-300
+                    hover:bg-[#17433B]
                   "
                 >
 
-                  <td className="max-w-[130px] truncate px-3 py-4 font-semibold text-warm-cream">
-                    {order._id}
+                  <td className={`max-w-[130px] truncate px-4 py-5 font-semibold ${headingText}`}>
+                    #{String(order._id).slice(-8)}
                   </td>
 
-                  <td className="whitespace-nowrap px-3 py-4 text-mint-mist">
+                  <td className={`whitespace-nowrap px-4 py-5 ${secondaryText}`}>
                     {order.shippingAddress?.fullName ??
                       order.user?.username ??
                       "Customer"}
                   </td>
 
-                  <td className="px-3 py-4 text-mint-mist">
+                  <td className={`px-4 py-5 ${secondaryText}`}>
                     {firstItem?.name ?? "—"}
 
                     {order.items?.length > 1
@@ -401,24 +439,22 @@ function RecentOrders({ recentOrders }) {
                       : ""}
                   </td>
 
-                  <td className="whitespace-nowrap px-3 py-4 font-semibold text-warm-cream">
-
+                  <td className={`whitespace-nowrap px-4 py-5 font-bold ${headingText}`}>
                     {order.totalPrice != null
                       ? `$${Number(order.totalPrice).toFixed(2)}`
                       : "—"}
-
                   </td>
 
-                  <td className="px-3 py-4">
+                  <td className="px-4 py-5">
 
                     <span
                       className={`
-                        inline-block rounded-full
-                        px-3 py-1
-                        text-[9px] font-bold capitalize
+                        inline-block rounded-full border
+                        px-3 py-1.5
+                        text-[10px] font-bold capitalize
                         ${
                           statusColors[status] ??
-                          "bg-mint-mist/15 text-mint-mist"
+                          "bg-[#B8D5CC]/15 text-[#B8D5CC] border-[#24564C]"
                         }
                       `}
                     >
@@ -439,7 +475,7 @@ function RecentOrders({ recentOrders }) {
 
                 <td
                   colSpan="5"
-                  className="py-8 text-center text-xs text-mint-mist/60"
+                  className={`py-10 text-center text-sm ${secondaryText}`}
                 >
                   No recent orders available.
                 </td>
@@ -459,14 +495,15 @@ function RecentOrders({ recentOrders }) {
 }
 
 // ==========================================
-// 6. MAIN DASHBOARD
+// 5. MAIN DASHBOARD
 // ==========================================
 
 function Dashboard() {
 
   const { user } = useAuth();
 
-  const isAdmin = user?.role?.toLowerCase() === "admin";
+  const isAdmin =
+    user?.role?.toLowerCase() === "admin";
 
   const {
     dashboardData,
@@ -480,15 +517,15 @@ function Dashboard() {
   if (!isAdmin) {
 
     return (
-
-      <div className="flex min-h-[300px] w-full items-center justify-center">
-
+      <div className="
+        flex min-h-[400px] w-full
+        items-center justify-center
+        bg-[#F9F5EF] dark:bg-[#020914]
+      ">
         <h1 className="text-2xl font-bold text-red-500">
           Access Denied
         </h1>
-
       </div>
-
     );
 
   }
@@ -498,15 +535,23 @@ function Dashboard() {
   if (loading) {
 
     return (
+      <div className="
+        flex min-h-[400px] items-center justify-center
+        bg-[#F9F5EF] dark:bg-[#020914]
+      ">
+        <div className="flex flex-col items-center gap-4">
 
-      <div className="flex min-h-[300px] items-center justify-center">
+          <RefreshCw
+            size={32}
+            className="animate-spin text-[#187A63] dark:text-[#8DD9BE]"
+          />
 
-        <p className="font-semibold text-warm-cream">
-          Loading dashboard...
-        </p>
+          <p className="font-semibold text-[#123C35] dark:text-[#E9F5EF]">
+            Loading dashboard...
+          </p>
 
+        </div>
       </div>
-
     );
 
   }
@@ -516,27 +561,28 @@ function Dashboard() {
   if (error && !dashboardData) {
 
     return (
+      <div className="
+        flex min-h-[400px] flex-col
+        items-center justify-center gap-4
+        bg-[#F9F5EF] dark:bg-[#020914]
+      ">
 
-      <div className="flex min-h-[300px] flex-col items-center justify-center gap-4">
-
-        <p className="text-center text-red-400">
+        <p className="text-center text-red-500">
           {error}
         </p>
 
         <button
           onClick={fetchDashboard}
           className="
-            rounded-lg bg-emerald-green
-            px-5 py-2
-            font-semibold text-warm-cream
-            transition hover:opacity-80
+            rounded-xl bg-[#187A63]
+            px-6 py-3 font-semibold text-white
+            transition-all hover:bg-[#123C35]
           "
         >
           Try Again
         </button>
 
       </div>
-
     );
 
   }
@@ -545,30 +591,31 @@ function Dashboard() {
   // ORDER STATUS DATA
   // ========================================
 
-  const orderTotal = Number(
-    dashboardData?.orders?.total
-  ) || 0;
+  const orderTotal =
+    Number(dashboardData?.orders?.total) || 0;
 
-  const orderStatuses = statusConfig.map((status) => {
+  const orderStatuses =
+    statusConfig.map((status) => {
 
-    const value = Number(
-      dashboardData?.orders?.[status.key]
-    ) || 0;
+      const value =
+        Number(
+          dashboardData?.orders?.[status.key]
+        ) || 0;
 
-    return {
+      return {
 
-      ...status,
+        ...status,
 
-      value,
+        value,
 
-      percentage:
-        orderTotal > 0
-          ? (value / orderTotal) * 100
-          : 0,
+        percentage:
+          orderTotal > 0
+            ? (value / orderTotal) * 100
+            : 0,
 
-    };
+      };
 
-  });
+    });
 
   // ========================================
   // STATS DATA
@@ -578,10 +625,13 @@ function Dashboard() {
 
     if (value == null) return "—";
 
-    return `$${Number(value).toLocaleString("en-US", {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    })}`;
+    return `$${Number(value).toLocaleString(
+      "en-US",
+      {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      }
+    )}`;
 
   };
 
@@ -589,70 +639,47 @@ function Dashboard() {
 
     {
       title: "Total Orders",
-
       value: dashboardData?.orders?.total ?? "—",
-
       description: "All orders received",
-
-      icon: <ShoppingCart size={18} />,
+      icon: <ShoppingCart size={22} />,
     },
 
     {
       title: "Pending Orders",
-
       value: dashboardData?.orders?.pending ?? "—",
-
       description: "Awaiting action",
-
-      icon: <Clock size={18} />,
+      icon: <Clock size={22} />,
     },
 
     {
       title: "Revenue",
-
-      value: formatCurrency(
-        dashboardData?.revenue?.total
-      ),
-
+      value: formatCurrency(dashboardData?.revenue?.total),
       description: "Total gross revenue",
-
-      icon: <Wallet size={18} />,
+      icon: <Wallet size={22} />,
     },
 
     {
       title: "This Month",
-
-      value: formatCurrency(
-        dashboardData?.revenue?.thisMonth
-      ),
-
+      value: formatCurrency(dashboardData?.revenue?.thisMonth),
       description: "Monthly revenue",
-
-      icon: <CalendarDays size={18} />,
+      icon: <CalendarDays size={22} />,
     },
 
     {
       title: "Top Product",
-
-      value:
-        dashboardData?.topProducts?.[0]?.name ?? "—",
-
+      value: dashboardData?.topProducts?.[0]?.name ?? "—",
       description:
         dashboardData?.topProducts?.[0]?.totalSold != null
           ? `${dashboardData.topProducts[0].totalSold} sold`
           : "Best-selling product",
-
-      icon: <Trophy size={18} />,
+      icon: <Trophy size={22} />,
     },
 
     {
       title: "Users",
-
       value: dashboardData?.totalCustomers ?? "—",
-
       description: "Registered customers",
-
-      icon: <Users size={18} />,
+      icon: <Users size={22} />,
     },
 
   ];
@@ -663,27 +690,71 @@ function Dashboard() {
 
   return (
 
-    <div
-      className="
-        w-full min-w-0
-        space-y-5
-        rounded-2xl
-        bg-deep-emerald
-        p-4 sm:p-5
-      "
-    >
+    <div className="
+      w-full min-w-0
+      space-y-6
+      rounded-2xl
+      border border-[#108981]
+      
+      p-4 sm:p-6
+      
+    ">
 
       {/* DASHBOARD HEADER */}
 
-      <div>
+      <div className="
+        relative overflow-hidden
+        rounded-2xl border border-[#24564C]
+        bg-[#0D2D29]
+        p-6 sm:p-8
+        shadow-lg
+      ">
 
-        <h1 className="text-xl font-bold text-warm-cream">
-          Dashboard
-        </h1>
+        <div className="
+          absolute -right-12 -top-16
+          h-48 w-48 rounded-full
+          bg-[#17433B] blur-3xl opacity-70
+        " />
 
-        <p className="mt-1 text-[11px] text-mint-mist/70">
-          Welcome back! Here's what's happening with your store.
-        </p>
+        <div className="relative flex flex-wrap items-center justify-between gap-5">
+
+          <div>
+
+            <div className="mb-3 flex items-center gap-2">
+
+              <Package size={16} className="text-[#D6A85C]" />
+
+              <p className="
+                text-[10px] font-bold uppercase
+                tracking-[0.3em] text-[#D6A85C]
+              ">
+                NEXORA · ADMIN DASHBOARD
+              </p>
+
+            </div>
+
+            <h1 className="
+              text-2xl font-extrabold
+              text-[#E9F5EF] sm:text-3xl
+            ">
+              Dashboard
+            </h1>
+
+            <p className="mt-2 text-xs text-[#B8D5CC] sm:text-sm">
+              Welcome back! Here's what's happening with your store.
+            </p>
+
+          </div>
+
+          <div className="
+            flex h-14 w-14 items-center justify-center
+            rounded-2xl border border-[#8DD9BE]/30
+            bg-[#123C35] text-[#D6A85C]
+          ">
+            <TrendingUp size={28} />
+          </div>
+
+        </div>
 
       </div>
 
@@ -693,7 +764,7 @@ function Dashboard() {
 
       {/* ORDER STATUS + BEST SELLERS */}
 
-      <div className="grid min-w-0 grid-cols-1 gap-4 xl:grid-cols-2">
+      <div className="grid min-w-0 grid-cols-1 gap-5 xl:grid-cols-2">
 
         <OrderStatus
           orderStatuses={orderStatuses}

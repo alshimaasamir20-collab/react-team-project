@@ -1,6 +1,9 @@
 
 @import "tailwindcss";
 
+/* Enable dark mode using the .dark class */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* Official Team Colors */
 @theme {
   --color-deep-emerald: #123C35;
@@ -14,10 +17,33 @@
 :root {
   color-scheme: light;
 
+  --deep-emerald: #123C35;
+  --emerald-green: #187A63;
+  --mint-mist: #E9F5EF;
+  --warm-cream: #FFFDF7;
+  --soft-gold: #D6A85C;
+
   --page-bg: #FFFDF7;
   --page-text: #123C35;
-  --card-bg: #FFFDF7;
+  --muted-text: #64748b;
+
+  --card-bg: #ffffff;
   --card-border: #E9F5EF;
+
+  --sidebar-bg: #FFFDF7;
+  --sidebar-text: #374151;
+
+  --navbar-bg: #187A63;
+  --navbar-text: #ffffff;
+
+  --primary-btn: #187A63;
+  --primary-btn-hover: #146b58;
+
+  --accent: #D6A85C;
+
+  --success: #187A63;
+  --warning: #D6A85C;
+  --danger: #dc2626;
 }
 
 /* Dark Mode */
@@ -26,6 +52,32 @@ html.dark {
 
   --page-bg: #123C35;
   --page-text: #FFFDF7;
-  --card-bg: #123C35;
-  --card-border: #187A63;
+  --muted-text: #cbd5e1;
+
+  --card-bg: #17483d;
+  --card-border: #2a6155;
+
+  --sidebar-bg: #123C35;
+  --sidebar-text: #E9F5EF;
+
+  --navbar-bg: #187A63;
+  --navbar-text: #FFFDF7;
+
+  --primary-btn: #187A63;
+  --primary-btn-hover: #209579;
+
+  --accent: #D6A85C;
+
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #f87171;
+}
+
+/* Global Styles */
+body {
+  background-color: var(--page-bg);
+  color: var(--page-text);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
