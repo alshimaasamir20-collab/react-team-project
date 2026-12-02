@@ -1,5 +1,29 @@
 import { useState } from "react";
 import { createProduct } from "../api/products.api";
+import BannerDecor from "../components/BannerDecor";
+import {
+  accentText,
+  banner,
+  checkLabel,
+  divider,
+  dropZone,
+  errorText,
+  eyebrow,
+  iconAddButton,
+  iconBox as iconBoxTone,
+  infoBox as infoBoxTone,
+  input,
+  labelColor,
+  mutedColor,
+  neutralTone as neutralToneBase,
+  pageBg,
+  panel,
+  primaryTone as primaryToneBase,
+  subPanel,
+  tagPill,
+  textColor,
+  thumbCard,
+} from "../styles/theme";
 
 const initialForm = {
   name: "",
@@ -16,22 +40,27 @@ const initialForm = {
   active: true,
 };
 
-/* ---------- Shared Tailwind class strings ---------- */
+/* ---------- Shared Tailwind class strings (src/styles/theme.js) ---------- */
 
-const card =
-  "min-w-0 rounded-[20px] border border-[#e5e7eb] bg-white p-[18px] shadow-[0_4px_18px_rgb(31_41_55/4%)] min-[521px]:p-6 dark:border-[#31564c] dark:bg-[#1b3b33]";
+const card = `min-w-0 p-[18px] min-[521px]:p-6 ${panel}`;
 
-const muted = "text-sm leading-[1.6] text-[#64748b] dark:text-[#cbd5d1]";
-const mutedSm = "text-[13px] leading-[1.6] text-[#64748b] dark:text-[#cbd5d1]";
+const muted = `text-sm leading-[1.6] ${mutedColor}`;
+const mutedSm = `text-[13px] leading-[1.6] ${mutedColor}`;
 
-const control =
-  "w-full min-w-0 rounded-xl border border-[#e5e7eb] bg-white px-3.5 py-3 text-sm text-[#1f2937] placeholder:text-[#94a3b8] focus:outline-none focus:ring-2 focus:ring-[#187a63] dark:border-[#31564c] dark:bg-[#123c35] dark:text-[#f9fafb]";
+const control = input;
 
-const iconBox =
-  "grid shrink-0 place-items-center bg-[#e8f4ef] text-[#187a63] dark:bg-[#234d41]";
+const iconBox = iconBoxTone;
+
+const neutralTone = `border ${neutralToneBase}`;
+
+const primaryTone = `border ${primaryToneBase}`;
+
+const infoBox = infoBoxTone;
+
+const pageBackground = pageBg.replace("space-y-6 ", "");
 
 const actionButton =
-  "flex-1 cursor-pointer rounded-xl px-[22px] py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60 min-[521px]:flex-none";
+  "inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl px-[22px] py-3 text-sm font-bold transition duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-400/50 disabled:cursor-not-allowed disabled:opacity-50 min-[521px]:flex-none";
 
 export default function AddProduct() {
   const [form, setForm] = useState(initialForm);
@@ -288,11 +317,12 @@ export default function AddProduct() {
   }
 
   return (
-    <main className="min-h-screen bg-[#fffdf7] p-[18px] font-[Arial,sans-serif] text-[#1f2937] min-[851px]:p-8 dark:bg-[#102a25] dark:text-[#f9fafb]">
-      <header className="mb-6 rounded-3xl border border-[#e5e7eb] bg-[linear-gradient(135deg,#ffffff,#e8f4ef)] px-7 py-[26px] shadow-[0_4px_18px_rgb(31_41_55/4%)] dark:border-[#31564c] dark:bg-[linear-gradient(135deg,#123c35,#1b3b33)]">
+    <main className={pageBackground}>
+      <header className={`${banner} mb-6`}>
+        <BannerDecor />
         <button
           type="button"
-          className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#e5e7eb] bg-white px-4 py-2 text-[13px] font-semibold text-[#1f2937] hover:border-[#187a63] hover:text-[#187a63] dark:border-[#31564c] dark:bg-[#1b3b33] dark:text-[#f9fafb] dark:hover:border-[#187a63] dark:hover:text-[#187a63]"
+          className={`inline-flex cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-[13px] font-semibold transition ${neutralTone}`}
           onClick={() => window.history.back()}
         >
           <ArrowLeftIcon />
@@ -302,26 +332,26 @@ export default function AddProduct() {
         <div className="mt-[18px] flex flex-col items-start justify-between gap-5 min-[851px]:flex-row min-[851px]:items-center">
           <div className="flex min-w-0 items-center gap-4">
             <span
-              className={`h-[52px] w-[52px] rounded-[14px] border border-[#e5e7eb] dark:border-[#31564c] ${iconBox}`}
+              className={`h-[52px] w-[52px] rounded-[14px] ${iconBox}`}
             >
               <BoxIcon />
             </span>
 
             <div>
-              <p className="mb-1.5 text-xs font-bold tracking-[2px] text-[#187a63]">
+              <p className={`mb-1.5 ${eyebrow}`}>
                 CREATE PRODUCT
               </p>
-              <h1 className="text-2xl font-bold leading-[1.2] min-[521px]:text-[30px]">
+              <h1 className={`text-2xl font-extrabold leading-[1.2] tracking-tight min-[521px]:text-[30px] ${textColor}`}>
                 Launch a polished product entry
               </h1>
             </div>
           </div>
 
-          <div className="w-full shrink-0 rounded-2xl border border-[#e5e7eb] bg-white px-[18px] py-3.5 min-[851px]:w-auto min-[851px]:max-w-60 dark:border-[#31564c] dark:bg-[#1b3b33]">
-            <span className="text-[11px] font-bold tracking-[1.5px] text-[#187a63]">
+          <div className={`w-full shrink-0 px-[18px] py-3.5 min-[851px]:w-auto min-[851px]:max-w-60 ${subPanel}`}>
+            <span className={eyebrow}>
               {loading ? "SAVING..." : "READY"}
             </span>
-            <p className="mt-1.5 text-[13px] leading-normal">
+            <p className={`mt-1.5 text-[13px] leading-normal ${textColor}`}>
               Create, validate, and save with one click.
             </p>
           </div>
@@ -335,7 +365,7 @@ export default function AddProduct() {
 
       {message && (
         <div
-          className="mb-6 rounded-xl border border-[#a7cfc2] bg-[#e8f4ef] px-4 py-3 text-sm dark:border-[#3c7565] dark:bg-[#234d41]"
+          className={`mb-6 rounded-xl px-4 py-3 text-sm ${infoBox}`}
           role="status"
           aria-live="polite"
         >
@@ -354,7 +384,7 @@ export default function AddProduct() {
             </span>
 
             <div>
-              <h2 className="text-lg font-bold">Gallery</h2>
+              <h2 className={`text-lg font-bold ${textColor}`}>Gallery</h2>
               <p className={`mt-0.5 ${mutedSm}`}>
                 Upload multiple images and preview instantly.
               </p>
@@ -364,10 +394,7 @@ export default function AddProduct() {
           {images.length > 0 && (
             <div className="mb-4 grid grid-cols-[repeat(auto-fill,minmax(140px,1fr))] gap-3.5">
               {images.map((image, index) => (
-                <figure
-                  className="overflow-hidden rounded-[14px] border border-[#e5e7eb] bg-white dark:border-[#31564c] dark:bg-[#1b3b33]"
-                  key={image.url}
-                >
+                <figure className={thumbCard} key={image.url}>
                   <div className="relative h-[140px]">
                     <img
                       className="block h-full w-full object-cover"
@@ -377,7 +404,7 @@ export default function AddProduct() {
 
                     <button
                       type="button"
-                      className="absolute right-1.5 top-1.5 h-[26px] w-[26px] cursor-pointer rounded-full bg-white text-xl leading-none text-[#dc2626]"
+                      className="absolute right-1.5 top-1.5 h-[26px] w-[26px] cursor-pointer rounded-full bg-white text-xl leading-none text-rose-600"
                       onClick={() => removeImage(index)}
                       aria-label={`Remove image ${index + 1}`}
                     >
@@ -385,7 +412,7 @@ export default function AddProduct() {
                     </button>
                   </div>
 
-                  <figcaption className="px-3 py-2 text-[11px] font-bold tracking-[1.5px] text-[#64748b] dark:text-[#cbd5d1]">
+                  <figcaption className={`px-3 py-2 text-[11px] font-bold tracking-[1.5px] ${mutedColor}`}>
                     IMAGE {index + 1}
                   </figcaption>
                 </figure>
@@ -393,7 +420,7 @@ export default function AddProduct() {
             </div>
           )}
 
-          <label className="flex min-h-[150px] cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-[#a7cfc2] bg-[#f7fbf8] p-6 text-center focus-within:border-[#187a63] hover:border-[#187a63] dark:border-[#3c7565] dark:bg-[#17372f] dark:focus-within:border-[#187a63] dark:hover:border-[#187a63]">
+          <label className={dropZone}>
             <span className={`h-[42px] w-[42px] rounded-full ${iconBox}`}>
               <ImageIcon />
             </span>
@@ -411,11 +438,11 @@ export default function AddProduct() {
           </label>
 
           {errors.images && (
-            <p className="mt-2 text-xs text-[#dc2626]">{errors.images}</p>
+            <p className={`mt-2 text-xs ${errorText}`}>{errors.images}</p>
           )}
 
-          <div className="mt-[18px] rounded-[14px] border border-[#a7cfc2] bg-[#e8f4ef] px-4 py-[15px] text-[13px] leading-[1.6] dark:border-[#3c7565] dark:bg-[#234d41]">
-            <strong className="text-[#187a63]">Product images</strong>
+          <div className={`mt-[18px] rounded-2xl px-4 py-[15px] text-[13px] leading-[1.6] ${infoBox}`}>
+            <strong className={accentText}>Product images</strong>
             <p className="mt-1.5">
               Upload at least one image. You can add up to five images.
             </p>
@@ -540,8 +567,8 @@ export default function AddProduct() {
               />
             </Field>
 
-            <div className="flex flex-col gap-2.5 rounded-2xl border border-[#e5e7eb] bg-[#e8f4ef] p-4 dark:border-[#31564c] dark:bg-[#234d41]">
-              <label htmlFor="tag-input" className="text-[13px] font-semibold">
+            <div className={`flex flex-col gap-2.5 rounded-2xl p-4 ${infoBox}`}>
+              <label htmlFor="tag-input" className={`text-[13px] font-bold ${labelColor}`}>
                 Tags
               </label>
 
@@ -557,7 +584,7 @@ export default function AddProduct() {
 
                 <button
                   type="button"
-                  className="w-[46px] shrink-0 cursor-pointer rounded-xl bg-[#187a63] text-[22px] text-white hover:bg-[#12634f]"
+                  className={iconAddButton}
                   onClick={addTag}
                   aria-label="Add tag"
                 >
@@ -570,13 +597,13 @@ export default function AddProduct() {
                   {tags.map((tag, index) => (
                     <li
                       key={tag}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[#187a63] bg-white py-[5px] pl-3 pr-1.5 text-[13px] dark:bg-[#1b3b33]"
+                      className={`inline-flex items-center gap-1.5 rounded-full py-[5px] pl-3 pr-1.5 text-[13px] ${tagPill}`}
                     >
                       {tag}
 
                       <button
                         type="button"
-                        className="h-5 w-5 cursor-pointer rounded-full bg-transparent text-base leading-none text-[#64748b] hover:text-[#dc2626] dark:text-[#cbd5d1] dark:hover:text-[#dc2626]"
+                        className="h-5 w-5 cursor-pointer rounded-full bg-transparent text-base leading-none text-slate-500 hover:text-rose-500 dark:text-[#9DB7B4] dark:hover:text-rose-300"
                         onClick={() => removeTag(index)}
                         aria-label={`Remove tag ${tag}`}
                       >
@@ -593,9 +620,9 @@ export default function AddProduct() {
             </div>
 
             <div className="flex flex-wrap gap-3">
-              <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-[#e5e7eb] bg-white px-4 py-2.5 text-sm font-semibold has-[:checked]:border-[#187a63] dark:border-[#31564c] dark:bg-[#123c35] dark:has-[:checked]:border-[#187a63]">
+              <label className={checkLabel}>
                 <input
-                  className="h-4 w-4 accent-[#187a63]"
+                  className="h-4 w-4 accent-emerald-600"
                   type="checkbox"
                   name="featured"
                   checked={form.featured}
@@ -604,9 +631,9 @@ export default function AddProduct() {
                 Featured
               </label>
 
-              <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-[#e5e7eb] bg-white px-4 py-2.5 text-sm font-semibold has-[:checked]:border-[#187a63] dark:border-[#31564c] dark:bg-[#123c35] dark:has-[:checked]:border-[#187a63]">
+              <label className={checkLabel}>
                 <input
-                  className="h-4 w-4 accent-[#187a63]"
+                  className="h-4 w-4 accent-emerald-600"
                   type="checkbox"
                   name="active"
                   checked={form.active}
@@ -616,10 +643,10 @@ export default function AddProduct() {
               </label>
             </div>
 
-            <div className="flex justify-end gap-3 border-t border-[#e5e7eb] pt-[18px] dark:border-[#31564c]">
+            <div className={`flex justify-end gap-3 border-t pt-[18px] ${divider}`}>
               <button
                 type="button"
-                className={`${actionButton} border border-[#e5e7eb] bg-white text-[#1f2937] hover:border-[#187a63] dark:border-[#31564c] dark:bg-[#1b3b33] dark:text-[#f9fafb] dark:hover:border-[#187a63]`}
+                className={`${actionButton} ${neutralTone}`}
                 onClick={handleCancel}
                 disabled={loading}
               >
@@ -628,7 +655,7 @@ export default function AddProduct() {
 
               <button
                 type="submit"
-                className={`${actionButton} border border-[#187a63] bg-[#187a63] text-white hover:bg-[#12634f]`}
+                className={`${actionButton} ${primaryTone}`}
                 disabled={loading}
               >
                 {loading ? "Creating..." : "Create Product"}
@@ -644,9 +671,9 @@ export default function AddProduct() {
 function Field({ label, error, children }) {
   return (
     <div className="flex min-w-0 flex-1 flex-col gap-2">
-      <label className="text-[13px] font-semibold">{label}</label>
+      <label className={`text-[13px] font-bold ${labelColor}`}>{label}</label>
       {children}
-      {error && <p className="text-xs text-[#dc2626]">{error}</p>}
+      {error && <p className={`text-xs ${errorText}`}>{error}</p>}
     </div>
   );
 }

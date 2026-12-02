@@ -20,28 +20,54 @@ import {
   Trash2,
   TrendingUp,
   X,
+  ArrowUp,
+  ArrowDown,
 } from "lucide-react";
 import { deleteProduct, getApiErrorMessage, getProducts } from "../api/products.api.js";
+import BannerDecor from "../components/BannerDecor";
+import {
+  backdrop,
+  banner,
+  buttonBase,
+  chip,
+  cx,
+  dangerButton,
+  divider,
+  eyebrow,
+  featuredBadge,
+  iconBox,
+  imageBg,
+  input as inputClass,
+  mutedColor,
+  neutralButton,
+  optionClass,
+  pageBg,
+  panel,
+  primaryButton as primaryBase,
+  searchWrap,
+  spinner,
+  errorBadge,
+  statTones,
+  stockOk,
+  stockOut,
+  textColor,
+  accentText,
+  neutralTone,
+  roundImageButton,
+} from "../styles/theme";
 
 /* ---------- Constants ---------- */
-
-const COLORS = {
-  deep: "#123C35",
-  cream: "#FFFDF7",
-};
 
 const PAGE_SIZE = 12;
 const ROTATE_MS = 4000;
 const TOAST_MS = 4000;
 
 // مسارات الصفحات اللي بتربط شغلي بشغل زمايلي (لازم تتطابق مع الـ Router)
-const PRODUCTS_PATH = "/dashboard/products";
-const ADD_PRODUCT_PATH = `${PRODUCTS_PATH}/new`;
+const PRODUCTS_PATH = "/products";
+const ADD_PRODUCT_PATH = "/products/add";
 const BASE_CATEGORIES = ["electronics", "phones", "fashion", "home", "beauty", "sports"];
 
 /* ---------- Helpers ---------- */
-
-const cx = (...classes) => classes.filter(Boolean).join(" ");
 
 const toNumber = (value) => {
   const number = Number(value);
@@ -141,38 +167,14 @@ const matchesSubCategory = (product, subQuery) => {
   return getSubCategory(product).toLowerCase().includes(subQuery);
 };
 
-/* ---------- Styles ---------- */
+/* ---------- Styles (shared light / dark theme: src/styles/theme.js) ---------- */
 
-const panel =
-  "rounded-2xl border border-white/10 bg-[#123C35]/70 shadow-lg shadow-black/10 backdrop-blur-sm";
+const text = ` ${textColor}`;
+const muted = ` ${mutedColor}`;
 
-const text = "text-[#FFFDF7]";
-const muted = "text-[#B9D2C8]";
+const primaryButton = `${primaryBase} px-5 py-3 text-sm font-bold`;
 
-const buttonBase =
-  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition duration-200 focus:outline-none focus:ring-2 focus:ring-[#D6A85C]/50 disabled:cursor-not-allowed disabled:opacity-50";
-
-const neutralButton =
-  `${buttonBase} border-white/15 bg-white/[0.04] text-[#E9F5EF] hover:border-[#D6A85C]/60 hover:bg-[#187A63]/30 hover:text-white`;
-
-const primaryButton =
-  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#187A63] bg-gradient-to-r from-[#187A63] to-[#209579] px-5 py-3 text-sm font-bold text-white shadow-md shadow-black/10 transition duration-200 hover:-translate-y-0.5 hover:from-[#209579] hover:to-[#187A63] hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#D6A85C]/60 disabled:cursor-not-allowed disabled:opacity-50";
-
-const dangerButton =
-  `${buttonBase} border-rose-400/25 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20`;
-
-const inputClass =
-  "w-full rounded-xl border border-white/15 bg-[#123C35]/80 px-3 py-3 text-sm text-[#FFFDF7] outline-none transition placeholder:text-[#A8C3B8] focus:border-[#D6A85C] focus:ring-2 focus:ring-[#D6A85C]/15";
-
-const arrowButton =
-  "absolute top-1/2 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#FFFDF7]/95 text-[#123C35] opacity-0 shadow-md transition-all duration-200 hover:bg-[#D6A85C] group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D6A85C]";
-
-const statTones = {
-  green: "bg-[#187A63]/25 text-[#8DDFC3]",
-  gold: "bg-[#D6A85C]/15 text-[#E8C681]",
-  mint: "bg-[#E9F5EF]/10 text-[#CBEADE]",
-  rose: "bg-rose-400/10 text-rose-300",
-};
+const arrowButton = `${roundImageButton} absolute top-1/2 h-9 w-9 -translate-y-1/2 opacity-0 transition-all duration-200 group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100`;
 
 /* ---------- Hooks ---------- */
 
@@ -208,16 +210,36 @@ function useImageSlider(count, paused) {
 
 /* ---------- Small components ---------- */
 
-function StatCard({ icon: Icon, label, value, tone }) {
+function StatCard({ icon: Icon, label, value, tone, badge, percent = 0, trend = "up" }) {
+  const t = statTones[tone];
+  const TrendIcon = trend === "down" ? ArrowDown : ArrowUp;
+
   return (
     <article
-      className={`${panel} min-w-0 p-5 transition duration-200 hover:-translate-y-1 hover:border-[#D6A85C]/30 hover:shadow-xl`}
+      className={`relative min-w-0 overflow-hidden rounded-2xl border p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg ${t.card}`}
     >
-      <div className={`mb-4 flex h-11 w-11 items-center justify-center rounded-2xl ${statTones[tone]}`}>
-        <Icon size={20} />
+      <div className="mb-4 flex items-start justify-between gap-3">
+        <div className={`flex h-11 w-11 items-center justify-center rounded-full shadow-md ${t.icon}`}>
+          <Icon size={20} />
+        </div>
+
+        {badge && (
+          <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold ${t.badge}`}>
+            {badge !== "All" && <TrendIcon size={11} strokeWidth={3} />}
+            {badge}
+          </span>
+        )}
       </div>
-      <p className={`text-3xl font-extrabold tracking-tight ${text}`}>{value}</p>
-      <p className={`mt-1.5 text-sm ${muted}`}>{label}</p>
+
+      <p className={`text-3xl font-extrabold tracking-tight ${textColor}`}>{value}</p>
+      <p className={`mt-1.5 text-sm ${mutedColor}`}>{label}</p>
+
+      <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-black/10 dark:bg-white/10">
+        <div
+          className={`h-full rounded-full bg-gradient-to-r ${t.bar}`}
+          style={{ width: `${Math.max(0, Math.min(100, percent))}%` }}
+        />
+      </div>
     </article>
   );
 }
@@ -234,14 +256,16 @@ function Toast({ toast, onClose }) {
         className={cx(
           "pointer-events-auto flex w-max max-w-[calc(100vw-32px)] items-center gap-3 rounded-2xl border p-4 text-sm shadow-2xl backdrop-blur-xl",
           isError
-            ? "border-rose-400/30 bg-[#123C35]/95 text-rose-200"
-            : "border-[#187A63] bg-[#123C35]/95 text-[#E9F5EF]"
+            ? "border-rose-300 bg-white text-rose-700 dark:border-rose-400/30 dark:bg-[#0A2025] dark:text-rose-200"
+            : "border-emerald-300 bg-white text-slate-800 dark:border-emerald-400/40 dark:bg-[#0A2025] dark:text-emerald-50"
         )}
       >
         <span
           className={cx(
             "flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-extrabold",
-            isError ? "bg-rose-500/10 text-rose-300" : "bg-[#187A63]/30 text-[#D6A85C]"
+            isError
+              ? "bg-rose-100 text-rose-600 dark:bg-rose-500/10 dark:text-rose-300"
+              : "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300"
           )}
         >
           {isError ? "!" : "✓"}
@@ -253,7 +277,7 @@ function Toast({ toast, onClose }) {
           type="button"
           onClick={onClose}
           aria-label="Close notification"
-          className="cursor-pointer text-[#B9D2C8] hover:text-[#D6A85C]"
+          className="cursor-pointer text-slate-400 hover:text-emerald-600 dark:text-[#9DB7B4] dark:hover:text-emerald-300"
         >
           <X size={16} />
         </button>
@@ -272,7 +296,7 @@ function ProductImages({ product, images, slider, onImageError }) {
   const hasMany = images.length > 1;
 
   return (
-    <div className="relative aspect-[1.35/1] overflow-hidden bg-gradient-to-br from-[#123C35] to-[#187A63]/30">
+    <div className={`relative aspect-[1.35/1] overflow-hidden ${imageBg}`}>
       {images.length > 0 ? (
         images.map((src, i) => (
           <img
@@ -295,7 +319,7 @@ function ProductImages({ product, images, slider, onImageError }) {
       )}
 
       {isFeatured(product) && (
-        <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-[#D6A85C] px-3 py-1.5 text-[11px] font-bold text-[#123C35] shadow-md">
+        <span className={`absolute left-3 top-3 px-3 py-1.5 text-[11px] ${featuredBadge}`}>
           <Star size={12} fill="currentColor" /> Featured
         </span>
       )}
@@ -303,7 +327,7 @@ function ProductImages({ product, images, slider, onImageError }) {
       <span
         className={cx(
           "absolute bottom-3 right-3 rounded-full px-3 py-1.5 text-[11px] font-bold shadow-md",
-          stock > 0 ? "bg-[#E9F5EF] text-[#187A63]" : "bg-rose-100 text-rose-700"
+          stock > 0 ? stockOk : stockOut
         )}
       >
         {stock > 0 ? `${stock} in stock` : "Out of stock"}
@@ -340,7 +364,7 @@ function ProductImages({ product, images, slider, onImageError }) {
               onClick={() => setIndex(i)}
               className={cx(
                 "h-2 w-2 cursor-pointer rounded-full transition",
-                i === active ? "bg-[#D6A85C]" : "bg-white/80"
+                i === active ? "bg-emerald-400" : "bg-white/80"
               )}
             />
           ))}
@@ -363,7 +387,7 @@ function ProductPrice({ product }) {
       {hasDiscount && (
         <>
           <span className={`text-sm line-through ${muted}`}>{formatPrice(price)}</span>
-          <span className="text-xs font-bold text-[#D6A85C]">
+          <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
             Save {formatPrice(price - sale)}
           </span>
         </>
@@ -393,7 +417,7 @@ function ProductCard({ product, deletingId, onDelete }) {
 
   return (
     <article
-      className={`${panel} group flex min-w-0 flex-col overflow-hidden transition duration-300 hover:-translate-y-1 hover:border-[#187A63] hover:shadow-2xl hover:shadow-black/20`}
+      className={`${panel} group flex min-w-0 flex-col overflow-hidden transition duration-300 hover:-translate-y-1 hover:border-emerald-400 hover:shadow-xl dark:hover:border-emerald-400/50 dark:hover:shadow-black/40`}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
@@ -428,14 +452,14 @@ function ProductCard({ product, deletingId, onDelete }) {
           {tags.map((tag, i) => (
             <span
               key={`${tag}-${i}`}
-              className="max-w-full truncate rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] text-[#CBEADE]"
+              className={`max-w-full truncate rounded-lg px-2.5 py-1 text-[11px] ${chip}`}
             >
               {tag}
             </span>
           ))}
         </div>
 
-        <div className="mt-auto border-t border-white/10 pt-4">
+        <div className={`mt-auto border-t pt-4 ${divider}`}>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             <Link to={getProductPath(id, "view")} className={neutralButton}>
               <Eye size={14} /> View
@@ -471,17 +495,17 @@ function ProductCard({ product, deletingId, onDelete }) {
 
 function PageHeader() {
   return (
-    <section className="flex flex-wrap items-center gap-4 rounded-3xl border border-white/10 bg-gradient-to-r from-[#187A63]/35 via-[#123C35]/80 to-[#187A63]/20 p-5 shadow-lg sm:p-7">
-      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#D6A85C]/25 bg-[#187A63]/30 text-[#D6A85C]">
+    <section className={`${banner} flex flex-wrap items-center gap-4`}>
+      <BannerDecor />
+
+      <div className={`h-14 w-14 rounded-2xl ${iconBox}`}>
         <Package size={27} />
       </div>
 
       <div className="min-w-0 flex-1">
-        <p className="text-[11px] font-extrabold tracking-[0.25em] text-[#D6A85C]">
-          NEXORA · PRODUCT DASHBOARD
-        </p>
-        <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-[#FFFDF7]">Products</h1>
-        <p className={`mt-1 text-sm ${muted}`}>Manage your catalog, stock, and product details.</p>
+        <p className={eyebrow}>NEXORA · PRODUCT DASHBOARD</p>
+        <h1 className={`mt-1 text-3xl font-extrabold tracking-tight ${textColor}`}>Products</h1>
+        <p className={`mt-1 text-sm ${mutedColor}`}>Manage your catalog, stock, and product details.</p>
       </div>
 
       <Link to={ADD_PRODUCT_PATH} className={`${primaryButton} group`}>
@@ -506,8 +530,8 @@ function SearchBar({
 }) {
   return (
     <form onSubmit={onSubmit} className="flex flex-wrap items-center gap-3">
-      <label className="flex min-w-[220px] flex-1 items-center gap-3 rounded-xl border border-white/15 bg-[#123C35]/70 px-3 transition focus-within:border-[#D6A85C] focus-within:ring-2 focus-within:ring-[#D6A85C]/15">
-        <Search size={17} className="shrink-0 text-[#D6A85C]" />
+      <label className={searchWrap}>
+        <Search size={17} className="shrink-0 text-emerald-600 dark:text-emerald-400" />
 
         <input
           type="search"
@@ -515,7 +539,7 @@ function SearchBar({
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder="Search products, brands, categories..."
           aria-label="Search products"
-          className="min-w-0 flex-1 bg-transparent py-3 text-sm text-[#FFFDF7] outline-none placeholder:text-[#A8C3B8]"
+          className={`min-w-0 flex-1 bg-transparent py-3 text-sm outline-none placeholder:text-slate-400 dark:placeholder:text-slate-500 ${textColor}`}
         />
 
         {search && (
@@ -523,7 +547,7 @@ function SearchBar({
             type="button"
             aria-label="Clear search"
             onClick={() => onSearchChange("")}
-            className="cursor-pointer text-[#B9D2C8] hover:text-[#D6A85C]"
+            className="cursor-pointer text-slate-400 hover:text-emerald-600 dark:text-[#9DB7B4] dark:hover:text-emerald-300"
           >
             <X size={16} />
           </button>
@@ -537,8 +561,8 @@ function SearchBar({
         className={cx(
           buttonBase,
           showFilters
-            ? "border-[#D6A85C]/50 bg-[#187A63]/30 text-[#FFFDF7]"
-            : "border-white/15 bg-white/[0.04] text-[#CBEADE] hover:bg-white/10"
+            ? "border-emerald-500 bg-emerald-50 text-emerald-800 dark:border-emerald-400/60 dark:bg-emerald-500/15 dark:text-white"
+            : neutralTone
         )}
       >
         <SlidersHorizontal size={15} /> Filters
@@ -562,11 +586,10 @@ function FiltersPanel({
   subCategoryFilter,
   onSubCategoryChange,
 }) {
-  const labelClass = `flex items-center gap-2 text-xs font-bold uppercase tracking-wide ${muted}`;
-  const optionStyle = { backgroundColor: COLORS.deep, color: COLORS.cream };
+  const labelClass = `flex items-center gap-2 text-xs font-bold uppercase tracking-wide ${mutedColor}`;
 
   return (
-    <div className="mt-5 grid grid-cols-1 gap-4 border-t border-white/10 pt-5 md:grid-cols-2">
+    <div className={`mt-5 grid grid-cols-1 gap-4 border-t pt-5 md:grid-cols-2 ${divider}`}>
       <label className="flex flex-col gap-2">
         <span className={labelClass}>
           <Boxes size={14} /> Category
@@ -576,14 +599,13 @@ function FiltersPanel({
           value={categoryFilter}
           onChange={(e) => onCategoryChange(e.target.value)}
           className={`${inputClass} cursor-pointer`}
-          style={{ colorScheme: "dark" }}
         >
-          <option value="all" style={optionStyle}>
+          <option value="all" className={optionClass}>
             All Categories
           </option>
 
           {categoryOptions.map((category) => (
-            <option key={category} value={category} style={optionStyle}>
+            <option key={category} value={category} className={optionClass}>
               {category}
             </option>
           ))}
@@ -609,8 +631,8 @@ function FiltersPanel({
 function LoadingState() {
   return (
     <div className={`${panel} flex min-h-72 flex-col items-center justify-center p-8`}>
-      <div className="h-10 w-10 animate-spin rounded-full border-4 border-white/10 border-t-[#D6A85C]" />
-      <p className="mt-4 text-sm font-bold text-[#FFFDF7]">Loading products...</p>
+      <div className={`h-10 w-10 ${spinner}`} />
+      <p className={`mt-4 text-sm font-bold ${textColor}`}>Loading products...</p>
       <p className={`mt-1 text-xs ${muted}`}>Fetching your inventory.</p>
     </div>
   );
@@ -619,11 +641,11 @@ function LoadingState() {
 function ErrorState({ message, onRetry }) {
   return (
     <div role="alert" className={`${panel} p-8 text-center`}>
-      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-rose-500/10 text-xl font-bold text-rose-300">
+      <div className={`mx-auto h-12 w-12 ${errorBadge}`}>
         !
       </div>
 
-      <h3 className="mt-3 text-lg font-extrabold text-[#FFFDF7]">Could not load products</h3>
+      <h3 className={`mt-3 text-lg font-extrabold ${textColor}`}>Could not load products</h3>
 
       <p className={`mx-auto mt-2 max-w-lg break-words text-sm ${muted}`}>{message}</p>
 
@@ -637,11 +659,11 @@ function ErrorState({ message, onRetry }) {
 function EmptyState({ hasProducts, onReset }) {
   return (
     <div className={`${panel} flex min-h-64 flex-col items-center justify-center p-8 text-center`}>
-      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#187A63]/30 text-[#D6A85C]">
+      <div className={`h-14 w-14 rounded-2xl ${iconBox}`}>
         <Package size={27} />
       </div>
 
-      <h3 className="mt-4 text-lg font-extrabold text-[#FFFDF7]">
+      <h3 className={`mt-4 text-lg font-extrabold ${textColor}`}>
         {hasProducts ? "No matching products" : "No products yet"}
       </h3>
 
@@ -656,7 +678,7 @@ function EmptyState({ hasProducts, onReset }) {
           Reset filters
         </button>
       ) : (
-        <Link to="/dashboard/products/new" className={`${primaryButton} mt-4`}>
+        <Link to={ADD_PRODUCT_PATH} className={`${primaryButton} mt-4`}>
           <PackagePlus size={15} /> Add Product
         </Link>
       )}
@@ -697,8 +719,8 @@ function Pagination({ currentPage, totalPages, totalItems, onChange }) {
               buttonBase,
               "h-9 min-w-9",
               n === currentPage
-                ? "border-[#187A63] bg-[#187A63] text-white"
-                : "border-white/15 text-[#CBEADE] hover:bg-white/10"
+                ? "border-[#065F46] bg-[#065F46] text-white dark:border-emerald-400 dark:bg-emerald-500"
+                : neutralTone
             )}
           >
             {n}
@@ -735,16 +757,16 @@ function DeleteModal({ product, deleting, onCancel, onConfirm }) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[#061D18]/80 p-4 backdrop-blur-md"
+      className={backdrop}
       onMouseDown={handleBackdropClick}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="delete-title"
-        className="my-auto w-full max-w-md rounded-3xl border border-white/15 bg-gradient-to-br from-[#123C35] to-[#17483D] p-6 text-[#FFFDF7] shadow-2xl shadow-black/40 sm:p-7"
+        className={`${panel} my-auto w-full max-w-md !rounded-3xl p-6 shadow-2xl sm:p-7 ${textColor}`}
       >
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-500/10 text-rose-300">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-100 text-rose-600 dark:bg-rose-500/10 dark:text-rose-300">
           <Trash2 size={25} />
         </div>
 
@@ -752,8 +774,8 @@ function DeleteModal({ product, deleting, onCancel, onConfirm }) {
           Delete this product?
         </h2>
 
-        <p className="mt-3 break-words text-center text-sm leading-6 text-[#B9D2C8]">
-          <strong className="text-[#FFFDF7]">{getName(product)}</strong> will be removed
+        <p className={`mt-3 break-words text-center text-sm leading-6 ${mutedColor}`}>
+          <strong className={textColor}>{getName(product)}</strong> will be removed
           permanently. This can't be undone.
         </p>
 
@@ -894,6 +916,7 @@ export default function Products() {
   const featuredCount = products.filter(isFeatured).length;
   const inStockCount = products.filter((p) => getStock(p) > 0).length;
   const outOfStockCount = products.length - inStockCount;
+  const percentOf = (count) => (products.length ? Math.round((count / products.length) * 100) : 0);
 
   /* ----- Delete ----- */
 
@@ -931,14 +954,14 @@ export default function Products() {
   const hasResults = filteredProducts.length > 0;
 
   return (
-    <div className="min-h-screen w-full min-w-0 space-y-6 rounded-3xl bg-gradient-to-br from-[#123C35] via-[#154B40] to-[#187A63] p-4 text-[#FFFDF7] sm:p-6 lg:p-7">
+    <div className={pageBg}>
       <PageHeader />
 
       <section className="grid grid-cols-2 gap-4 xl:grid-cols-4" aria-label="Product statistics">
-        <StatCard icon={Package} label="Total products" value={products.length} tone="green" />
-        <StatCard icon={Star} label="Featured" value={featuredCount} tone="gold" />
-        <StatCard icon={TrendingUp} label="In stock" value={inStockCount} tone="mint" />
-        <StatCard icon={PackageX} label="Out of stock" value={outOfStockCount} tone="rose" />
+        <StatCard icon={Package} label="Total products" value={products.length} tone="green" trend="up" badge="All" percent={products.length ? 100 : 0} />
+        <StatCard icon={Star} label="Featured" value={featuredCount} tone="purple" trend="up" badge={`${percentOf(featuredCount)}%`} percent={percentOf(featuredCount)} />
+        <StatCard icon={TrendingUp} label="In stock" value={inStockCount} tone="orange" trend="up" badge={`${percentOf(inStockCount)}%`} percent={percentOf(inStockCount)} />
+        <StatCard icon={PackageX} label="Out of stock" value={outOfStockCount} tone="pink" trend="down" badge={`${percentOf(outOfStockCount)}%`} percent={percentOf(outOfStockCount)} />
       </section>
 
       <section className={`${panel} p-4 sm:p-5`}>
@@ -974,7 +997,7 @@ export default function Products() {
             <button
               type="button"
               onClick={resetFilters}
-              className="cursor-pointer text-xs font-bold text-[#D6A85C] hover:text-[#FFFDF7] hover:underline"
+              className={`cursor-pointer text-xs font-bold hover:underline ${accentText}`}
             >
               Reset filters
             </button>

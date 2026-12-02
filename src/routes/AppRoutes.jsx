@@ -6,6 +6,9 @@ import Dashboard from "../pages/Dashboard";
 import Users from "../pages/Users";
 import Products from "../pages/Products";
 import AddProduct from "../pages/AddProduct";
+import ViewProduct from "../pages/ViewProduct";
+import EditProduct from "../pages/EditProduct";
+import QuickEditProduct from "../pages/QuickEditProduct";
 import Orders from "../pages/Orders";
 import Carts from "../pages/Carts";
 import Settings from "../pages/Settings";
@@ -20,6 +23,9 @@ function AppRoutes() {
         <Route path="users" element={<Users />} />
         <Route path="products" element={<Products />} />
         <Route path="products/add" element={<AddProduct />} />
+        <Route path="products/:id/view" element={<ViewProduct />} />
+        <Route path="products/:id/edit" element={<EditProduct />} />
+        <Route path="products/:id/quick-edit" element={<QuickEditProduct />} />
         <Route path="orders" element={<Orders />} />
         <Route path="carts" element={<Carts />} />
         <Route path="settings" element={<Settings />} />
