@@ -48,10 +48,10 @@ export default function Carts() {
       </header>
 
       {items.length === 0 ? (
-        <section className="rounded-xl border border-[var(--card-border)] bg-[var(--card-bg)] p-10 text-center">
-          <ShoppingBag className="mx-auto text-[var(--accent)]" size={40} />
+        <section className="rounded-xl border border-[var(--emerald-green)] bg-[var(--deep-emerald)] p-10 text-center text-[var(--warm-cream)]">
+          <ShoppingBag className="mx-auto text-[var(--soft-gold)]" size={40} />
           <h2 className="mt-4 text-lg font-semibold">Your cart is empty</h2>
-          <p className="mt-1 text-sm text-[var(--muted-text)]">
+          <p className="mt-1 text-sm text-[var(--mint-mist)]">
             Removed products will no longer appear here.
           </p>
         </section>
@@ -61,10 +61,10 @@ export default function Carts() {
             {items.map((item) => (
               <article
                 key={item.id}
-                className="flex flex-wrap items-center gap-4 rounded-xl border border-[var(--card-border)] bg-[var(--card-bg)] p-4 shadow-sm"
+                className="flex flex-wrap items-center gap-4 rounded-xl border border-[var(--emerald-green)] bg-[var(--deep-emerald)] p-4 text-[var(--warm-cream)] shadow-sm"
               >
                 <div
-                  className="flex h-20 w-20 items-center justify-center rounded-lg bg-[var(--page-bg)] text-3xl"
+                  className="flex h-20 w-20 items-center justify-center rounded-lg bg-[var(--emerald-green)] text-3xl"
                   aria-label={`${item.name} image placeholder`}
                 >
                   {item.icon}
@@ -72,18 +72,18 @@ export default function Carts() {
 
                 <div className="min-w-32 flex-1">
                   <h2 className="font-semibold">{item.name}</h2>
-                  <p className="mt-1 text-sm text-[var(--muted-text)]">
+                  <p className="mt-1 text-sm text-[var(--mint-mist)]">
                     {formatPrice(item.price)}
                   </p>
                 </div>
 
-                <div className="flex items-center gap-3 rounded-lg border border-[var(--card-border)] bg-[var(--page-bg)] p-1">
+                <div className="flex items-center gap-3 rounded-lg border border-[var(--emerald-green)] bg-[var(--deep-emerald)] p-1">
                   <button
                     type="button"
                     onClick={() => changeQuantity(item.id, -1)}
                     disabled={item.quantity === 1}
                     aria-label={`Decrease quantity of ${item.name}`}
-                    className="rounded p-1 text-[var(--primary-btn)] hover:bg-[var(--card-bg)] disabled:cursor-not-allowed disabled:opacity-40"
+                    className="rounded p-1 text-[var(--soft-gold)] hover:bg-[var(--emerald-green)] disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <Minus size={16} />
                   </button>
@@ -96,7 +96,7 @@ export default function Carts() {
                     type="button"
                     onClick={() => changeQuantity(item.id, 1)}
                     aria-label={`Increase quantity of ${item.name}`}
-                    className="rounded p-1 text-[var(--primary-btn)] hover:bg-[var(--card-bg)]"
+                    className="rounded p-1 text-[var(--soft-gold)] hover:bg-[var(--emerald-green)]"
                   >
                     <Plus size={16} />
                   </button>
@@ -110,7 +110,7 @@ export default function Carts() {
                   type="button"
                   onClick={() => removeItem(item.id)}
                   aria-label={`Remove ${item.name}`}
-                  className="rounded-lg p-2 text-[var(--danger)] hover:bg-[var(--page-bg)]"
+                  className="rounded-lg p-2 text-[var(--soft-gold)] hover:bg-[var(--emerald-green)]"
                 >
                   <Trash2 size={18} />
                 </button>
@@ -118,7 +118,7 @@ export default function Carts() {
             ))}
           </section>
 
-          <aside className="h-fit rounded-xl bg-[var(--deep-emerald)] p-5 text-[var(--warm-cream)] shadow-sm">
+          <aside className="h-fit rounded-xl border border-[var(--emerald-green)] bg-[var(--deep-emerald)] p-5 text-[var(--warm-cream)] shadow-sm">
             <h2 className="text-lg font-semibold">Order Summary</h2>
 
             <div className="mt-5 flex justify-between text-sm text-[var(--mint-mist)]">
