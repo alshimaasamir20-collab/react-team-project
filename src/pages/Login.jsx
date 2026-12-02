@@ -1,4 +1,4 @@
-    import React, { useState } from 'react';
+    import  { useState } from 'react';
     import { useNavigate } from 'react-router-dom';
     import { useAuth } from '../context/AuthContext';
     import { Mail, Lock, ShoppingBag, Check } from 'lucide-react';
@@ -23,7 +23,7 @@
         } else {
             setError(res?.message || 'Invalid credentials');
         }
-        } catch (err) {
+        } catch  {
         setError('Login failed. Please check your credentials.');
         } finally {
         setLoading(false);
