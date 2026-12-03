@@ -61,7 +61,7 @@ export default function Carts() {
             {items.map((item) => (
               <article
                 key={item.id}
-                className="flex flex-wrap items-center gap-4 rounded-xl border border-[var(--emerald-green)] bg-[var(--deep-emerald)] p-4 text-[var(--warm-cream)] shadow-sm"
+                className="flex flex-wrap items-center gap-4 rounded-xl border border-[var(--card-border)] bg-[var(--card-bg)] p-4 text-[var(--text-primary)] shadow-sm"
               >
                 <div
                   className="flex h-20 w-20 items-center justify-center rounded-lg bg-[var(--emerald-green)] text-3xl"
@@ -72,12 +72,12 @@ export default function Carts() {
 
                 <div className="min-w-32 flex-1">
                   <h2 className="font-semibold">{item.name}</h2>
-                  <p className="mt-1 text-sm text-[var(--mint-mist)]">
+                  <p className="mt-1 text-sm text-[var(--text-secondary)]">
                     {formatPrice(item.price)}
                   </p>
                 </div>
 
-                <div className="flex items-center gap-3 rounded-lg border border-[var(--emerald-green)] bg-[var(--deep-emerald)] p-1">
+                <div className="flex items-center gap-3 rounded-lg border border-[var(--emerald-green)] bg-[var(--sidebar-bg)] p-1">
                   <button
                     type="button"
                     onClick={() => changeQuantity(item.id, -1)}
@@ -88,7 +88,7 @@ export default function Carts() {
                     <Minus size={16} />
                   </button>
 
-                  <span className="min-w-5 text-center text-sm font-medium">
+                  <span className="min-w-5 text-center text-sm text-[var(--text-secondary)] font-medium">
                     {item.quantity}
                   </span>
 

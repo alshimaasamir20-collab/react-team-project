@@ -36,23 +36,15 @@ function Sidebar({ sidebarOpen, setSidebarOpen }) {
       )}
 
       <aside
-        className={`fixed bottom-0 left-0 top-16 z-40 flex w-64 flex-col border-r p-4 transition-transform duration-300 lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] lg:translate-x-0
-           ${
-          sidebarOpen ? "translate-x-0" : "-translate-x-full"
-        } ${
-          darkMode
-            ? "border-gray-800 bg-gray-900 text-gray-100"
-            : "border-emerald-100 bg-white text-gray-700"
-        }`}
+        className={`fixed bottom-0 left-0 top-16 z-40 flex bg-[var(--sidebar-bg)] text-[var(--sidebar-text)] w-64 flex-col shadow-xl p-4 transition-transform duration-300 lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] lg:translate-x-0
+           ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}`}
       >
         <div className="mb-6 flex items-center justify-between px-2">
           <div>
-            <p className="text-xs font-semibold tracking-widest text-emerald-600">
+            <p className="text-xs font-semibold tracking-widest text-[var(--brand-color)]">
               NEXORA
             </p>
-            <h2 className="mt-1 text-lg font-bold">
-              Admin Panel
-            </h2>
+            <h2 className="mt-1 text-lg font-bold">Admin Panel</h2>
           </div>
 
           <button
@@ -76,8 +68,8 @@ function Sidebar({ sidebarOpen, setSidebarOpen }) {
                   isActive
                     ? "bg-emerald-600 text-white shadow-sm"
                     : darkMode
-                    ? "text-gray-300 hover:bg-gray-800"
-                    : "text-gray-600 hover:bg-emerald-50 hover:text-emerald-800"
+                      ? "text-gray-300 hover:bg-gray-800"
+                      : "text-gray-600 hover:bg-emerald-50 hover:text-emerald-800"
                 }`
               }
             >
