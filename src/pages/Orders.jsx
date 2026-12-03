@@ -40,26 +40,29 @@ function useIsDark() {
 
 const themes = {
   light: {
+    page: "bg-[#F5F9F6]",
     text: "text-[#1F2937]",
     muted: "text-[#64748B]",
-    card: "bg-white border-[#E5E7EB]",
-    soft: "bg-[#E9F5EF] border-[#DCEBE3]",
+    card: "bg-white border-[#E2EAE5]",
+    soft: "bg-[#F0F7F3] border-[#DCEBE3]",
     head: "bg-[#E9F5EF] text-[#123C35]",
-    row: "border-[#E5E7EB] hover:bg-[#E9F5EF]/70",
+    row: "border-[#E8EEE9] hover:bg-[#F0F7F3]",
     field: "border-[#DCE5DF] bg-white text-[#1F2937] placeholder:text-[#94A3B8]",
-    divider: "border-[#E5E7EB]",
+    divider: "border-[#E2EAE5]",
     accent: "text-[#187A63]",
   },
+
   dark: {
-    text: "text-[#F9FAFB]",
-    muted: "text-[#CBD5E1]",
-    card: "bg-[#1B3B33] border-[#31564C]",
-    soft: "bg-[#123C35] border-[#31564C]",
-    head: "bg-[#123C35] text-emerald-200",
-    row: "border-[#31564C] hover:bg-[#123C35]/70",
-    field: "border-[#31564C] bg-[#1B3B33] text-[#F9FAFB] placeholder:text-slate-400",
+    page: "bg-[#0C1714]",
+    text: "text-[#F1F5F3]",
+    muted: "text-[#B6C8C0]",
+    card: "bg-[#172D26] border-[#31564C]",
+    soft: "bg-[#1B382F] border-[#31564C]",
+    head: "bg-[#123C35] text-[#D5EEE3]",
+    row: "border-[#31564C] hover:bg-[#1B382F]",
+    field: "border-[#31564C] bg-[#172D26] text-[#F1F5F3] placeholder:text-[#91A99E]",
     divider: "border-[#31564C]",
-    accent: "text-emerald-300",
+    accent: "text-[#63C6A2]",
   },
 };
 
@@ -90,11 +93,7 @@ const slate = {
 const statusMap = {
   delivered: green,
   confirmed: green,
-  shipped: {
-    bg: "bg-[#187A63]/15",
-    light: "text-[#187A63]",
-    dark: "text-emerald-300",
-  },
+  shipped: green,
   processing: gold,
   pending: gold,
   returned: slate,
@@ -149,20 +148,32 @@ const normalize = (o) => ({
   date: (o.date ?? o.createdAt ?? "").toString().slice(0, 10),
   total: Number(o.total ?? o.totalPrice ?? o.totalAmount ?? o.amount ?? 0),
   status: String(o.status ?? o.orderStatus ?? "pending").toLowerCase(),
-  payment: String(pickText(o.paymentStatus) || pickText(o.payment) || "pending").toLowerCase(),
-  method: String(pickText(o.paymentMethod) || pickText(o.method) || "").toLowerCase(),
+  payment: String(
+    pickText(o.paymentStatus) || pickText(o.payment) || "pending"
+  ).toLowerCase(),
+  method: String(
+    pickText(o.paymentMethod) || pickText(o.method) || ""
+  ).toLowerCase(),
   raw: o,
 });
 
-const unique = (list, key) => [...new Set(list.map((o) => o[key]).filter(Boolean))];
+const unique = (list, key) => [
+  ...new Set(list.map((o) => o[key]).filter(Boolean)),
+];
 
-const getItems = (o) => o.items ?? o.orderItems ?? o.products ?? o.cart?.items ?? [];
-const itemName = (i) => i.name ?? i.title ?? i.product?.name ?? i.product?.title ?? "Item";
+const getItems = (o) =>
+  o.items ?? o.orderItems ?? o.products ?? o.cart?.items ?? [];
+
+const itemName = (i) =>
+  i.name ?? i.title ?? i.product?.name ?? i.product?.title ?? "Item";
+
 const itemQty = (i) => Number(i.quantity ?? i.qty ?? 1);
+
 const itemPrice = (i) => Number(i.price ?? i.product?.price ?? 0);
 
 const itemImage = (i) => {
-  const img = i.image ?? i.product?.image ?? i.product?.images?.[0] ?? i.images?.[0];
+  const img =
+    i.image ?? i.product?.image ?? i.product?.images?.[0] ?? i.images?.[0];
   return typeof img === "string" ? img : img?.url;
 };
 
@@ -171,7 +182,11 @@ const addressLines = (a) => {
   if (typeof a === "string") return [a];
 
   return Object.entries(a)
-    .filter(([k, v]) => !["_id", "id"].includes(k) && ["string", "number"].includes(typeof v))
+    .filter(
+      ([k, v]) =>
+        !["_id", "id"].includes(k) &&
+        ["string", "number"].includes(typeof v)
+    )
     .map(([, v]) => String(v));
 };
 
@@ -214,13 +229,22 @@ function OrderDetails({ order, onClose, t, isDark }) {
 
   const d = normalize(data);
   const items = getItems(data);
-  const address = addressLines(data.shippingAddress ?? data.address ?? data.shipping);
+  const address = addressLines(
+    data.shippingAddress ?? data.address ?? data.shipping
+  );
   const email = data.user?.email ?? data.email;
-  const phone = data.user?.phone ?? data.phone ?? data.shippingAddress?.phone;
-  const when = data.createdAt ? new Date(data.createdAt).toLocaleString() : d.date;
+  const phone =
+    data.user?.phone ?? data.phone ?? data.shippingAddress?.phone;
+  const when = data.createdAt
+    ? new Date(data.createdAt).toLocaleString()
+    : d.date;
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true">
+    <div
+      className="fixed inset-0 z-50 flex justify-end"
+      role="dialog"
+      aria-modal="true"
+    >
       <div className="absolute inset-0 bg-black/50" onClick={onClose} />
 
       <aside
@@ -248,7 +272,9 @@ function OrderDetails({ order, onClose, t, isDark }) {
           <Badge map={paymentMap} value={d.payment} isDark={isDark} />
 
           {d.method && (
-            <span className={`text-sm capitalize ${t.muted}`}>via {d.method}</span>
+            <span className={`text-sm capitalize ${t.muted}`}>
+              via {d.method}
+            </span>
           )}
         </div>
 
@@ -269,12 +295,19 @@ function OrderDetails({ order, onClose, t, isDark }) {
                 const img = itemImage(it);
 
                 return (
-                  <li key={it._id ?? idx} className="flex items-center gap-3">
+                  <li
+                    key={it._id ?? idx}
+                    className="flex items-center gap-3"
+                  >
                     {img && (
                       <img
                         src={img}
                         alt=""
-                        className="h-12 w-12 rounded-lg border border-[#E5E7EB] object-cover dark:border-[#31564C]"
+                        className={`h-12 w-12 rounded-lg border object-cover ${
+                          isDark
+                            ? "border-[#31564C]"
+                            : "border-[#E2EAE5]"
+                        }`}
                       />
                     )}
 
@@ -305,7 +338,9 @@ function OrderDetails({ order, onClose, t, isDark }) {
           </Section>
         )}
 
-        <div className={`flex items-center justify-between border-t pt-4 ${t.divider}`}>
+        <div
+          className={`flex items-center justify-between border-t pt-4 ${t.divider}`}
+        >
           <span className={t.muted}>Total</span>
           <span className={`text-2xl font-bold ${t.accent}`}>
             ${d.total.toFixed(2)}
@@ -339,7 +374,9 @@ export default function Orders() {
 
         setOrders(list.map(normalize));
       })
-      .catch((err) => setError(err.response?.data?.message || err.message))
+      .catch((err) =>
+        setError(err.response?.data?.message || err.message)
+      )
       .finally(() => setLoading(false));
   }, []);
 
@@ -348,7 +385,9 @@ export default function Orders() {
       (status === "all" || o.status === status) &&
       (payment === "all" || o.payment === payment) &&
       (method === "all" || o.method === method) &&
-      `${o.id} ${o.customer}`.toLowerCase().includes(search.toLowerCase())
+      `${o.id} ${o.customer}`
+        .toLowerCase()
+        .includes(search.toLowerCase())
   );
 
   const fieldClass = `rounded-xl border px-4 py-3 outline-none transition focus:border-[#187A63] focus:ring-2 focus:ring-[#187A63]/30 ${t.field}`;
@@ -362,7 +401,9 @@ export default function Orders() {
   );
 
   return (
-    <div className={`space-y-5 p-4 md:p-8 ${t.text}`}>
+    <div
+      className={`min-h-screen space-y-5 p-4 md:p-8 ${t.page} ${t.text}`}
+    >
       {/* Header */}
       <div className="flex items-center justify-between gap-3">
         <div>
@@ -442,11 +483,13 @@ export default function Orders() {
         <table className="w-full min-w-[640px] text-left">
           <thead className={`text-xs uppercase tracking-wider ${t.head}`}>
             <tr>
-              {["Order", "Customer", "Date", "Total", "Status", "Payment"].map((h) => (
-                <th key={h} className="px-4 py-3 font-semibold">
-                  {h}
-                </th>
-              ))}
+              {["Order", "Customer", "Date", "Total", "Status", "Payment"].map(
+                (h) => (
+                  <th key={h} className="px-4 py-3 font-semibold">
+                    {h}
+                  </th>
+                )
+              )}
             </tr>
           </thead>
 
@@ -476,12 +519,18 @@ export default function Orders() {
                     </td>
 
                     <td className="px-4 py-3">
-                      <Badge map={statusMap} value={o.status} isDark={isDark} />
+                      <Badge
+                        map={statusMap}
+                        value={o.status}
+                        isDark={isDark}
+                      />
                     </td>
 
                     <td
                       className={`px-4 py-3 font-medium capitalize ${
-                        (paymentMap[o.payment] ?? slate)[isDark ? "dark" : "light"]
+                        (paymentMap[o.payment] ?? slate)[
+                          isDark ? "dark" : "light"
+                        ]
                       }`}
                     >
                       {o.payment}
