@@ -1,4 +1,3 @@
-
 import { Menu, Bell, Sun, Moon, LogOut } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
@@ -37,7 +36,12 @@ function Navbar({ onMenuClick }) {
 
         <div className="min-w-0">
           <h1 className="truncate text-lg font-bold sm:text-xl">Nexora</h1>
-          <p className="hidden text-xs text-emerald-50 sm:block">
+
+          <p
+            className={`hidden text-xs sm:block ${
+              darkMode ? "text-white" : "text-[#123C35]"
+            }`}
+          >
             Admin Dashboard
           </p>
         </div>
@@ -63,6 +67,7 @@ function Navbar({ onMenuClick }) {
           <div className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-100 font-semibold text-emerald-800">
             {user?.username ? user.username[0].toUpperCase() : "A"}
           </div>
+
           <div className="flex flex-col text-left">
             <span
               className={`text-xs font-bold uppercase leading-none ${
