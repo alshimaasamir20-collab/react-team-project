@@ -25,6 +25,7 @@ const links = [
 
 function Sidebar({ sidebarOpen, setSidebarOpen }) {
   const { darkMode } = useTheme();
+
   return (
     <>
       {sidebarOpen && (
@@ -66,7 +67,7 @@ function Sidebar({ sidebarOpen, setSidebarOpen }) {
               className={({ isActive }) =>
                 `flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-medium transition-colors ${
                   isActive
-                    ? "bg-emerald-600 text-white shadow-sm"
+                    ? "bg-[#123C35] text-white shadow-sm"
                     : darkMode
                       ? "text-gray-300 hover:bg-gray-800"
                       : "text-gray-600 hover:bg-emerald-50 hover:text-emerald-800"

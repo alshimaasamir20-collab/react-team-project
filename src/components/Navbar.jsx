@@ -64,11 +64,20 @@ function Navbar({ onMenuClick }) {
             {user?.username ? user.username[0].toUpperCase() : "A"}
           </div>
           <div className="flex flex-col text-left">
-            <span className="text-xs font-bold text-white uppercase leading-none">
+            <span
+              className={`text-xs font-bold uppercase leading-none ${
+                darkMode ? "text-white" : "text-[#123C35]"
+              }`}
+            >
               {user?.role || "ADMIN"}
             </span>
-            <span className="text-[10px] text-emerald-100 leading-tight mt-0.5">
-             {user?.username ? user.username: ""}
+
+            <span
+              className={`mt-0.5 text-[10px] leading-tight ${
+                darkMode ? "text-emerald-100" : "text-[#187A63]"
+              }`}
+            >
+              {user?.username || ""}
             </span>
           </div>
         </div>
