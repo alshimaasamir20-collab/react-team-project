@@ -23,7 +23,11 @@ import {
   ArrowUp,
   ArrowDown,
 } from "lucide-react";
-import { deleteProduct, getApiErrorMessage, getProducts } from "../api/products.api.js";
+import {
+  deleteProduct,
+  getApiErrorMessage,
+  getProducts,
+} from "../api/products.api.js";
 import BannerDecor from "../components/BannerDecor";
 import {
   backdrop,
@@ -47,7 +51,6 @@ import {
   searchWrap,
   spinner,
   errorBadge,
-  statTones,
   stockOk,
   stockOut,
   textColor,
@@ -62,10 +65,16 @@ const PAGE_SIZE = 12;
 const ROTATE_MS = 4000;
 const TOAST_MS = 4000;
 
-// مسارات الصفحات اللي بتربط شغلي بشغل زمايلي (لازم تتطابق مع الـ Router)
 const PRODUCTS_PATH = "/products";
 const ADD_PRODUCT_PATH = "/products/add";
-const BASE_CATEGORIES = ["electronics", "phones", "fashion", "home", "beauty", "sports"];
+const BASE_CATEGORIES = [
+  "electronics",
+  "phones",
+  "fashion",
+  "home",
+  "beauty",
+  "sports",
+];
 
 /* ---------- Helpers ---------- */
 
@@ -79,8 +88,13 @@ const toList = (value) => {
   return value ? [value] : [];
 };
 
-const nameOf = (value) => (typeof value === "string" ? value : value?.name ?? "");
-const urlOf = (value) => (typeof value === "string" ? value : value?.url ?? value?.secure_url ?? "");
+const nameOf = (value) =>
+  typeof value === "string" ? value : value?.name ?? "";
+
+const urlOf = (value) =>
+  typeof value === "string"
+    ? value
+    : value?.url ?? value?.secure_url ?? "";
 
 const formatPrice = (value) => `$${toNumber(value).toFixed(2)}`;
 
@@ -93,10 +107,12 @@ const getId = (p) => p?._id ?? p?.id ?? p?.productId;
 const getName = (p) => p?.name || p?.title || "Unnamed Product";
 const getPrice = (p) => toNumber(p?.price ?? p?.regularPrice);
 const getSale = (p) => toNumber(p?.discountPrice ?? p?.salePrice);
-const getStock = (p) => toNumber(p?.stock ?? p?.quantity ?? p?.countInStock);
+const getStock = (p) =>
+  toNumber(p?.stock ?? p?.quantity ?? p?.countInStock);
 const isFeatured = (p) => Boolean(p?.featured ?? p?.isFeatured);
 const getBrand = (p) => nameOf(p?.brand) || "Unbranded";
-const getTags = (p) => (Array.isArray(p?.tags) ? p.tags.map(nameOf).filter(Boolean) : []);
+const getTags = (p) =>
+  Array.isArray(p?.tags) ? p.tags.map(nameOf).filter(Boolean) : [];
 
 const getImages = (p) => {
   const all = [
@@ -132,8 +148,11 @@ const getCategoryPath = (p) => {
   return names.filter(Boolean);
 };
 
-const getCategory = (p) => getCategoryPath(p)[0] ?? "Uncategorized";
-const getSubCategory = (p) => getCategoryPath(p).slice(1).join(" ");
+const getCategory = (p) =>
+  getCategoryPath(p)[0] ?? "Uncategorized";
+
+const getSubCategory = (p) =>
+  getCategoryPath(p).slice(1).join(" ");
 
 /* ---------- Filtering ---------- */
 
@@ -167,7 +186,7 @@ const matchesSubCategory = (product, subQuery) => {
   return getSubCategory(product).toLowerCase().includes(subQuery);
 };
 
-/* ---------- Styles (shared light / dark theme: src/styles/theme.js) ---------- */
+/* ---------- Styles ---------- */
 
 const text = ` ${textColor}`;
 const muted = ` ${mutedColor}`;
@@ -178,7 +197,6 @@ const arrowButton = `${roundImageButton} absolute top-1/2 h-9 w-9 -translate-y-1
 
 /* ---------- Hooks ---------- */
 
-// بتتحكم في الصورة الحالية والتغيير التلقائي بين الصور
 function useImageSlider(count, paused) {
   const [index, setIndex] = useState(0);
   const active = count ? index % count : 0;
@@ -210,34 +228,47 @@ function useImageSlider(count, paused) {
 
 /* ---------- Small components ---------- */
 
-function StatCard({ icon: Icon, label, value, tone, badge, percent = 0, trend = "up" }) {
-  const t = statTones[tone];
+function StatCard({
+  icon: Icon,
+  label,
+  value,
+  badge,
+  percent = 0,
+  trend = "up",
+}) {
   const TrendIcon = trend === "down" ? ArrowDown : ArrowUp;
 
   return (
-    <article
-      className={`relative min-w-0 overflow-hidden rounded-2xl border p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg ${t.card}`}
-    >
+    <article className="relative min-w-0 overflow-hidden rounded-2xl border border-[#DCE9E3] bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-[#187A63] hover:shadow-lg dark:border-[#28534B] dark:bg-[#102B28] dark:hover:border-[#D6A85C]">
       <div className="mb-4 flex items-start justify-between gap-3">
-        <div className={`flex h-11 w-11 items-center justify-center rounded-full shadow-md ${t.icon}`}>
+        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#E9F5EF] text-[#123C35] shadow-sm dark:bg-[#1B443B] dark:text-[#D6A85C]">
           <Icon size={20} />
         </div>
 
         {badge && (
-          <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold ${t.badge}`}>
-            {badge !== "All" && <TrendIcon size={11} strokeWidth={3} />}
+          <span className="inline-flex items-center gap-1 rounded-full border border-[#D6A85C]/40 bg-[#FFF8E9] px-2.5 py-1 text-[11px] font-bold text-[#8A682E] dark:border-[#D6A85C]/30 dark:bg-[#D6A85C]/10 dark:text-[#E8C77F]">
+            {badge !== "All" && (
+              <TrendIcon size={11} strokeWidth={3} />
+            )}
             {badge}
           </span>
         )}
       </div>
 
-      <p className={`text-3xl font-extrabold tracking-tight ${textColor}`}>{value}</p>
-      <p className={`mt-1.5 text-sm ${mutedColor}`}>{label}</p>
+      <p className="text-3xl font-extrabold tracking-tight text-[#123C35] dark:text-[#F4F7F5]">
+        {value}
+      </p>
 
-      <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-black/10 dark:bg-white/10">
+      <p className="mt-1.5 text-sm text-[#71847C] dark:text-[#A9BCB5]">
+        {label}
+      </p>
+
+      <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-[#E9F5EF] dark:bg-[#25443D]">
         <div
-          className={`h-full rounded-full bg-gradient-to-r ${t.bar}`}
-          style={{ width: `${Math.max(0, Math.min(100, percent))}%` }}
+          className="h-full rounded-full bg-gradient-to-r from-[#123C35] to-[#187A63] dark:from-[#187A63] dark:to-[#D6A85C]"
+          style={{
+            width: `${Math.max(0, Math.min(100, percent))}%`,
+          }}
         />
       </div>
     </article>
@@ -333,7 +364,6 @@ function ProductImages({ product, images, slider, onImageError }) {
         {stock > 0 ? `${stock} in stock` : "Out of stock"}
       </span>
 
-      {/* الأسهم بتظهر عند الوقوف على الصورة حتى لو كانت صورة واحدة */}
       <button
         type="button"
         aria-label="Previous image"
@@ -382,12 +412,16 @@ function ProductPrice({ product }) {
 
   return (
     <div className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-      <span className={`text-2xl font-extrabold ${text}`}>{formatPrice(finalPrice)}</span>
+      <span className={`text-2xl font-extrabold ${text}`}>
+        {formatPrice(finalPrice)}
+      </span>
 
       {hasDiscount && (
         <>
-          <span className={`text-sm line-through ${muted}`}>{formatPrice(price)}</span>
-          <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
+          <span className={`text-sm line-through ${muted}`}>
+            {formatPrice(price)}
+          </span>
+          <span className="text-xs font-bold text-[#187A63] dark:text-[#D6A85C]">
             Save {formatPrice(price - sale)}
           </span>
         </>
@@ -406,9 +440,11 @@ function ProductCard({ product, deletingId, onDelete }) {
   const images = getImages(product).filter((src) => !broken[src]);
   const slider = useImageSlider(images.length, hovered);
 
-  const categoryBrand = [...getCategoryPath(product), getBrand(product)].filter(
-    (value) => value !== "Unbranded"
-  );
+  const categoryBrand = [
+    ...getCategoryPath(product),
+    getBrand(product),
+  ].filter((value) => value !== "Unbranded");
+
   const tags = getTags(product).slice(0, 3);
 
   const markBroken = (src) => {
@@ -417,7 +453,7 @@ function ProductCard({ product, deletingId, onDelete }) {
 
   return (
     <article
-      className={`${panel} group flex min-w-0 flex-col overflow-hidden transition duration-300 hover:-translate-y-1 hover:border-emerald-400 hover:shadow-xl dark:hover:border-emerald-400/50 dark:hover:shadow-black/40`}
+      className={`${panel} group flex min-w-0 flex-col overflow-hidden transition duration-300 hover:-translate-y-1 hover:border-[#187A63] hover:shadow-xl dark:hover:border-[#D6A85C]/50 dark:hover:shadow-black/40`}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
@@ -443,7 +479,9 @@ function ProductCard({ product, deletingId, onDelete }) {
         )}
 
         <p className={`mt-3 line-clamp-2 min-h-10 text-sm leading-5 ${muted}`}>
-          {product?.description || product?.shortDescription || "No description available."}
+          {product?.description ||
+            product?.shortDescription ||
+            "No description available."}
         </p>
 
         <ProductPrice product={product} />
@@ -469,7 +507,10 @@ function ProductCard({ product, deletingId, onDelete }) {
               <Pencil size={14} /> Edit
             </Link>
 
-            <Link to={getProductPath(id, "quick-edit")} className={neutralButton}>
+            <Link
+              to={getProductPath(id, "quick-edit")}
+              className={neutralButton}
+            >
               <SlidersHorizontal size={14} /> Quick edit
             </Link>
           </div>
@@ -504,8 +545,12 @@ function PageHeader() {
 
       <div className="min-w-0 flex-1">
         <p className={eyebrow}>NEXORA · PRODUCT DASHBOARD</p>
-        <h1 className={`mt-1 text-3xl font-extrabold tracking-tight ${textColor}`}>Products</h1>
-        <p className={`mt-1 text-sm ${mutedColor}`}>Manage your catalog, stock, and product details.</p>
+        <h1 className={`mt-1 text-3xl font-extrabold tracking-tight ${textColor}`}>
+          Products
+        </h1>
+        <p className={`mt-1 text-sm ${mutedColor}`}>
+          Manage your catalog, stock, and product details.
+        </p>
       </div>
 
       <Link to={ADD_PRODUCT_PATH} className={`${primaryButton} group`}>
@@ -531,7 +576,7 @@ function SearchBar({
   return (
     <form onSubmit={onSubmit} className="flex flex-wrap items-center gap-3">
       <label className={searchWrap}>
-        <Search size={17} className="shrink-0 text-emerald-600 dark:text-emerald-400" />
+        <Search size={17} className="shrink-0 text-[#187A63] dark:text-[#D6A85C]" />
 
         <input
           type="search"
@@ -547,7 +592,7 @@ function SearchBar({
             type="button"
             aria-label="Clear search"
             onClick={() => onSearchChange("")}
-            className="cursor-pointer text-slate-400 hover:text-emerald-600 dark:text-[#9DB7B4] dark:hover:text-emerald-300"
+            className="cursor-pointer text-slate-400 hover:text-[#187A63] dark:text-[#9DB7B4] dark:hover:text-[#D6A85C]"
           >
             <X size={16} />
           </button>
@@ -561,7 +606,7 @@ function SearchBar({
         className={cx(
           buttonBase,
           showFilters
-            ? "border-emerald-500 bg-emerald-50 text-emerald-800 dark:border-emerald-400/60 dark:bg-emerald-500/15 dark:text-white"
+            ? "border-[#187A63] bg-[#E9F5EF] text-[#123C35] dark:border-[#D6A85C]/60 dark:bg-[#D6A85C]/15 dark:text-white"
             : neutralTone
         )}
       >
@@ -572,7 +617,12 @@ function SearchBar({
         <Search size={15} /> Search
       </button>
 
-      <button type="button" onClick={onRefresh} disabled={loading} className={neutralButton}>
+      <button
+        type="button"
+        onClick={onRefresh}
+        disabled={loading}
+        className={neutralButton}
+      >
         <RefreshCw size={15} /> Refresh
       </button>
     </form>
@@ -632,8 +682,12 @@ function LoadingState() {
   return (
     <div className={`${panel} flex min-h-72 flex-col items-center justify-center p-8`}>
       <div className={`h-10 w-10 ${spinner}`} />
-      <p className={`mt-4 text-sm font-bold ${textColor}`}>Loading products...</p>
-      <p className={`mt-1 text-xs ${muted}`}>Fetching your inventory.</p>
+      <p className={`mt-4 text-sm font-bold ${textColor}`}>
+        Loading products...
+      </p>
+      <p className={`mt-1 text-xs ${muted}`}>
+        Fetching your inventory.
+      </p>
     </div>
   );
 }
@@ -641,15 +695,21 @@ function LoadingState() {
 function ErrorState({ message, onRetry }) {
   return (
     <div role="alert" className={`${panel} p-8 text-center`}>
-      <div className={`mx-auto h-12 w-12 ${errorBadge}`}>
-        !
-      </div>
+      <div className={`mx-auto h-12 w-12 ${errorBadge}`}>!</div>
 
-      <h3 className={`mt-3 text-lg font-extrabold ${textColor}`}>Could not load products</h3>
+      <h3 className={`mt-3 text-lg font-extrabold ${textColor}`}>
+        Could not load products
+      </h3>
 
-      <p className={`mx-auto mt-2 max-w-lg break-words text-sm ${muted}`}>{message}</p>
+      <p className={`mx-auto mt-2 max-w-lg break-words text-sm ${muted}`}>
+        {message}
+      </p>
 
-      <button type="button" onClick={onRetry} className={`${primaryButton} mt-5`}>
+      <button
+        type="button"
+        onClick={onRetry}
+        className={`${primaryButton} mt-5`}
+      >
         Try again
       </button>
     </div>
@@ -674,7 +734,11 @@ function EmptyState({ hasProducts, onReset }) {
       </p>
 
       {hasProducts ? (
-        <button type="button" onClick={onReset} className={`${neutralButton} mt-4`}>
+        <button
+          type="button"
+          onClick={onReset}
+          className={`${neutralButton} mt-4`}
+        >
           Reset filters
         </button>
       ) : (
@@ -687,8 +751,14 @@ function EmptyState({ hasProducts, onReset }) {
 }
 
 function Pagination({ currentPage, totalPages, totalItems, onChange }) {
-  const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1).filter(
-    (n) => n === 1 || n === totalPages || Math.abs(n - currentPage) <= 1
+  const pageNumbers = Array.from(
+    { length: totalPages },
+    (_, i) => i + 1
+  ).filter(
+    (n) =>
+      n === 1 ||
+      n === totalPages ||
+      Math.abs(n - currentPage) <= 1
   );
 
   return (
@@ -719,7 +789,7 @@ function Pagination({ currentPage, totalPages, totalItems, onChange }) {
               buttonBase,
               "h-9 min-w-9",
               n === currentPage
-                ? "border-[#065F46] bg-[#065F46] text-white dark:border-emerald-400 dark:bg-emerald-500"
+                ? "border-[#123C35] bg-[#123C35] text-white dark:border-[#D6A85C] dark:bg-[#D6A85C] dark:text-[#123C35]"
                 : neutralTone
             )}
           >
@@ -741,7 +811,6 @@ function Pagination({ currentPage, totalPages, totalItems, onChange }) {
 }
 
 function DeleteModal({ product, deleting, onCancel, onConfirm }) {
-  // قفل النافذة بزرار Escape
   useEffect(() => {
     const handleKey = (e) => {
       if (e.key === "Escape" && !deleting) onCancel();
@@ -756,10 +825,7 @@ function DeleteModal({ product, deleting, onCancel, onConfirm }) {
   };
 
   return (
-    <div
-      className={backdrop}
-      onMouseDown={handleBackdropClick}
-    >
+    <div className={backdrop} onMouseDown={handleBackdropClick}>
       <div
         role="dialog"
         aria-modal="true"
@@ -780,7 +846,12 @@ function DeleteModal({ product, deleting, onCancel, onConfirm }) {
         </p>
 
         <div className="mt-6 flex justify-center gap-3">
-          <button type="button" disabled={deleting} onClick={onCancel} className={neutralButton}>
+          <button
+            type="button"
+            disabled={deleting}
+            onClick={onCancel}
+            className={neutralButton}
+          >
             Cancel
           </button>
 
@@ -816,9 +887,9 @@ export default function Products() {
   const [deletingId, setDeletingId] = useState(null);
   const [toast, setToast] = useState(null);
 
-  const notify = (message, type = "success") => setToast({ message, type });
+  const notify = (message, type = "success") =>
+    setToast({ message, type });
 
-  // إخفاء الـ toast بعد 4 ثواني
   useEffect(() => {
     if (!toast) return undefined;
 
@@ -836,7 +907,12 @@ export default function Products() {
       setProducts(await getProducts({ signal }));
     } catch (err) {
       if (!signal?.aborted) {
-        setError(getApiErrorMessage(err, "Could not load products. Please try again."));
+        setError(
+          getApiErrorMessage(
+            err,
+            "Could not load products. Please try again."
+          )
+        );
       }
     } finally {
       if (!signal?.aborted) setLoading(false);
@@ -847,7 +923,9 @@ export default function Products() {
     const controller = new AbortController();
 
     Promise.resolve().then(() => {
-      if (!controller.signal.aborted) loadProducts(controller.signal);
+      if (!controller.signal.aborted) {
+        loadProducts(controller.signal);
+      }
     });
 
     return () => controller.abort();
@@ -857,7 +935,10 @@ export default function Products() {
 
   const categoryOptions = useMemo(() => {
     const seen = new Map();
-    const fromProducts = products.map(getCategory).filter((name) => name !== "Uncategorized");
+
+    const fromProducts = products
+      .map(getCategory)
+      .filter((name) => name !== "Uncategorized");
 
     [...BASE_CATEGORIES, ...fromProducts].forEach((category) => {
       const key = category.toLowerCase();
@@ -879,7 +960,11 @@ export default function Products() {
     );
   }, [products, search, categoryFilter, subCategoryFilter]);
 
-  const totalPages = Math.max(1, Math.ceil(filteredProducts.length / PAGE_SIZE));
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredProducts.length / PAGE_SIZE)
+  );
+
   const currentPage = Math.min(page, totalPages);
 
   const visibleProducts = filteredProducts.slice(
@@ -887,7 +972,9 @@ export default function Products() {
     currentPage * PAGE_SIZE
   );
 
-  const isFiltering = Boolean(search || subCategoryFilter) || categoryFilter !== "all";
+  const isFiltering =
+    Boolean(search || subCategoryFilter) ||
+    categoryFilter !== "all";
 
   const handleSearchChange = (value) => {
     setSearch(value);
@@ -914,13 +1001,22 @@ export default function Products() {
   /* ----- Stats ----- */
 
   const featuredCount = products.filter(isFeatured).length;
-  const inStockCount = products.filter((p) => getStock(p) > 0).length;
+  const inStockCount = products.filter(
+    (p) => getStock(p) > 0
+  ).length;
   const outOfStockCount = products.length - inStockCount;
-  const percentOf = (count) => (products.length ? Math.round((count / products.length) * 100) : 0);
+
+  const percentOf = (count) =>
+    products.length
+      ? Math.round((count / products.length) * 100)
+      : 0;
 
   /* ----- Delete ----- */
 
-  const closeDeleteModal = useCallback(() => setDeleteTarget(null), []);
+  const closeDeleteModal = useCallback(
+    () => setDeleteTarget(null),
+    []
+  );
 
   const handleDelete = async () => {
     if (!deleteTarget) return;
@@ -938,11 +1034,19 @@ export default function Products() {
     try {
       await deleteProduct(id);
 
-      setProducts((previous) => previous.filter((p) => String(getId(p)) !== String(id)));
+      setProducts((previous) =>
+        previous.filter(
+          (p) => String(getId(p)) !== String(id)
+        )
+      );
+
       setDeleteTarget(null);
       notify("Product deleted successfully.");
     } catch (err) {
-      notify(getApiErrorMessage(err, "Could not delete this product."), "error");
+      notify(
+        getApiErrorMessage(err, "Could not delete this product."),
+        "error"
+      );
     } finally {
       setDeletingId(null);
     }
@@ -957,11 +1061,45 @@ export default function Products() {
     <div className={pageBg}>
       <PageHeader />
 
-      <section className="grid grid-cols-2 gap-4 xl:grid-cols-4" aria-label="Product statistics">
-        <StatCard icon={Package} label="Total products" value={products.length} tone="green" trend="up" badge="All" percent={products.length ? 100 : 0} />
-        <StatCard icon={Star} label="Featured" value={featuredCount} tone="purple" trend="up" badge={`${percentOf(featuredCount)}%`} percent={percentOf(featuredCount)} />
-        <StatCard icon={TrendingUp} label="In stock" value={inStockCount} tone="orange" trend="up" badge={`${percentOf(inStockCount)}%`} percent={percentOf(inStockCount)} />
-        <StatCard icon={PackageX} label="Out of stock" value={outOfStockCount} tone="pink" trend="down" badge={`${percentOf(outOfStockCount)}%`} percent={percentOf(outOfStockCount)} />
+      <section
+        className="grid grid-cols-2 gap-4 xl:grid-cols-4"
+        aria-label="Product statistics"
+      >
+        <StatCard
+          icon={Package}
+          label="Total products"
+          value={products.length}
+          trend="up"
+          badge="All"
+          percent={products.length ? 100 : 0}
+        />
+
+        <StatCard
+          icon={Star}
+          label="Featured"
+          value={featuredCount}
+          trend="up"
+          badge={`${percentOf(featuredCount)}%`}
+          percent={percentOf(featuredCount)}
+        />
+
+        <StatCard
+          icon={TrendingUp}
+          label="In stock"
+          value={inStockCount}
+          trend="up"
+          badge={`${percentOf(inStockCount)}%`}
+          percent={percentOf(inStockCount)}
+        />
+
+        <StatCard
+          icon={PackageX}
+          label="Out of stock"
+          value={outOfStockCount}
+          trend="down"
+          badge={`${percentOf(outOfStockCount)}%`}
+          percent={percentOf(outOfStockCount)}
+        />
       </section>
 
       <section className={`${panel} p-4 sm:p-5`}>
@@ -973,7 +1111,9 @@ export default function Products() {
             setPage(1);
           }}
           showFilters={showFilters}
-          onToggleFilters={() => setShowFilters((value) => !value)}
+          onToggleFilters={() =>
+            setShowFilters((value) => !value)
+          }
           onRefresh={() => loadProducts()}
           loading={loading}
         />
@@ -1007,10 +1147,18 @@ export default function Products() {
 
       {loading && <LoadingState />}
 
-      {!loading && error && <ErrorState message={error} onRetry={() => loadProducts()} />}
+      {!loading && error && (
+        <ErrorState
+          message={error}
+          onRetry={() => loadProducts()}
+        />
+      )}
 
       {showContent && !hasResults && (
-        <EmptyState hasProducts={products.length > 0} onReset={resetFilters} />
+        <EmptyState
+          hasProducts={products.length > 0}
+          onReset={resetFilters}
+        />
       )}
 
       {showContent && hasResults && (
@@ -1049,7 +1197,10 @@ export default function Products() {
         />
       )}
 
-      <Toast toast={toast} onClose={() => setToast(null)} />
+      <Toast
+        toast={toast}
+        onClose={() => setToast(null)}
+      />
     </div>
   );
 }

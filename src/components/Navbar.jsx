@@ -1,4 +1,4 @@
-import React from "react";
+
 import { Menu, Bell, Sun, Moon, LogOut } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
