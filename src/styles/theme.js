@@ -1,12 +1,12 @@
 /*
  * Shared look for the product pages (Products / View / Edit / Quick Edit / Add).
  *
- * Matches the reference design:
- *   Primary Green #10B981 · Dark Green #065F46 · Accent Teal #14B8A6
- *   Purple #8B5CF6 · Orange #F59E0B · Pink #EC4899 · Blue #3B82F6
+ * NEXORA Theme:
+ * Deep Emerald #123C35 · Emerald Green #187A63
+ * Mint Mist #E9F5EF · Warm Cream #FFFDF7 · Soft Gold #D6A85C
  *
- * Every string has a light version and a `dark:` version. Dark mode is the
- * `dark` class on <html> (the moon / sun button in the Navbar).
+ * Every string has a light version and a dark: version.
+ * Dark mode is the `dark` class on <html>.
  */
 
 export const cx = (...classes) => classes.filter(Boolean).join(" ");
@@ -14,143 +14,160 @@ export const cx = (...classes) => classes.filter(Boolean).join(" ");
 /* ---------- Page + surfaces ---------- */
 
 export const pageBg =
-  "min-h-screen w-full min-w-0 space-y-6 rounded-3xl border p-4 sm:p-6 lg:p-7 border-slate-200 bg-[#F6F8FB] text-slate-800 dark:border-white/5 dark:bg-[#06161B] dark:text-slate-100";
+  "min-h-screen w-full min-w-0 space-y-6 rounded-3xl border p-4 sm:p-6 lg:p-7 border-[#DFEAE3] bg-[#F3F7F4] text-[#173D34] dark:border-white/5 dark:bg-black dark:text-[#F2F6F2]";
 
 export const panel =
-  "rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-white/10 dark:bg-[#08191F] dark:bg-gradient-to-br dark:from-[#0C2D2F] dark:to-[#08191F] dark:shadow-lg dark:shadow-black/25";
+  "rounded-2xl border border-[#E1EBE4] bg-white shadow-sm dark:border-[#285247] dark:bg-[#123C35] dark:bg-gradient-to-br dark:from-[#17483D] dark:to-[#0B2924] dark:shadow-lg dark:shadow-black/30";
 
 // small panel that sits inside the banner / a panel
 export const subPanel =
-  "rounded-2xl border border-emerald-200/80 bg-white/70 dark:border-white/10 dark:bg-black/20";
+  "rounded-2xl border border-[#D5E8DD] bg-[#F8FBF8] dark:border-white/10 dark:bg-black/20";
 
 export const infoBox =
-  "border border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-400/20 dark:bg-emerald-500/10 dark:text-emerald-50";
+  "border border-[#C9E3D4] bg-[#E9F5EF] text-[#123C35] dark:border-emerald-400/20 dark:bg-emerald-500/10 dark:text-[#E9F5EF]";
 
-export const divider = "border-slate-200 dark:border-white/10";
+export const divider = "border-[#DFEAE3] dark:border-white/10";
 
-/* ---------- Banner (the big green header with the swoosh) ---------- */
+/* ---------- Banner ---------- */
 
 export const banner =
-  "relative isolate overflow-hidden rounded-3xl border p-5 sm:p-7 border-emerald-200 bg-gradient-to-r from-[#D1FAE5] via-[#BDF4DA] to-[#A7F3D0] shadow-sm dark:border-emerald-400/25 dark:from-[#064E3B] dark:via-[#065F46] dark:to-[#0A7A57] dark:shadow-lg dark:shadow-black/30";
+  "relative isolate overflow-hidden rounded-3xl border p-5 sm:p-7 border-[#C9E3D4] bg-gradient-to-r from-[#E9F5EF] via-[#D7EEE1] to-[#C3E6D3] shadow-sm dark:border-[#D6A85C]/25 dark:from-[#123C35] dark:via-[#0F4A3D] dark:to-[#0B2924] dark:shadow-lg dark:shadow-black/30";
 
 export const bannerSwoosh =
-  "pointer-events-none absolute -z-10 rounded-[50%] bg-white/40 dark:bg-white/[0.06]";
+  "pointer-events-none absolute -z-10 rounded-[50%] bg-white/50 dark:bg-white/[0.06]";
 
 export const iconBox =
-  "grid shrink-0 place-items-center border border-emerald-300 bg-[#A7F3D0] text-[#064E3B] dark:border-emerald-400/30 dark:bg-[#064E3B]/70 dark:text-emerald-300";
+  "grid shrink-0 place-items-center border border-[#B8D9C6] bg-[#D7EEE1] text-[#123C35] dark:border-[#D6A85C]/30 dark:bg-[#123C35] dark:text-[#D6A85C]";
 
 /* ---------- Text ---------- */
 
-export const textColor = "text-slate-900 dark:text-white";
-export const mutedColor = "text-slate-500 dark:text-[#9DB7B4]";
+export const textColor = "text-[#173D34] dark:text-[#F2F6F2]";
+
+export const mutedColor = "text-[#71857B] dark:text-[#B8D5CC]";
+
 export const eyebrow =
-  "text-[11px] font-extrabold tracking-[0.25em] text-[#065F46] dark:text-amber-300";
-export const labelColor = "text-slate-700 dark:text-slate-200";
-export const accentText = "text-[#065F46] dark:text-amber-300";
+  "text-[11px] font-extrabold tracking-[0.25em] text-[#187A63] dark:text-[#D6A85C]";
+
+export const labelColor = "text-[#40534A] dark:text-[#E9F5EF]";
+
+export const accentText = "text-[#187A63] dark:text-[#D6A85C]";
+
 export const errorText = "text-rose-600 dark:text-rose-300";
 
 /* ---------- Buttons ---------- */
 
 export const buttonBase =
-  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-400/50 disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition duration-200 focus:outline-none focus:ring-2 focus:ring-[#187A63]/30 disabled:cursor-not-allowed disabled:opacity-50";
 
 // colours only, so every page can add its own padding / size
+
 export const neutralTone =
-  "border-slate-200 bg-white text-slate-700 hover:border-emerald-400 hover:bg-emerald-50 hover:text-emerald-800 dark:border-white/10 dark:bg-white/5 dark:text-slate-100 dark:hover:border-emerald-400/50 dark:hover:bg-emerald-500/10 dark:hover:text-white";
+  "border-[#DFEAE3] bg-white text-[#40534A] hover:border-[#187A63]/50 hover:bg-[#E9F5EF] hover:text-[#123C35] dark:border-white/10 dark:bg-white/5 dark:text-[#E9F5EF] dark:hover:border-[#D6A85C]/50 dark:hover:bg-white/10 dark:hover:text-white";
 
 export const primaryTone =
-  "border-[#065F46] bg-[#065F46] text-white shadow-sm hover:-translate-y-0.5 hover:bg-[#047857] hover:shadow-md dark:border-emerald-400/60 dark:bg-gradient-to-r dark:from-[#059669] dark:to-[#10B981] dark:shadow-[0_0_18px_rgba(16,185,129,0.35)] dark:hover:from-[#10B981] dark:hover:to-[#34D399]";
+  "border-[#187A63] bg-[#187A63] text-white shadow-sm hover:-translate-y-0.5 hover:border-[#146B58] hover:bg-[#146B58] hover:shadow-md dark:border-[#D6A85C]/60 dark:bg-[#187A63] dark:text-white dark:hover:border-[#D6A85C] dark:hover:bg-[#209579]";
 
 export const dangerTone =
   "border-rose-200 bg-rose-50 text-rose-600 hover:bg-rose-100 dark:border-rose-400/25 dark:bg-rose-500/10 dark:text-rose-300 dark:hover:bg-rose-500/20";
 
 export const neutralButton = `${buttonBase} ${neutralTone}`;
+
 export const primaryButton = `${buttonBase} ${primaryTone}`;
+
 export const dangerButton = `${buttonBase} ${dangerTone}`;
 
 // the big "Add Product" / "Create Product" / "Save Changes" size
+
 export const bigButton = "px-5 py-3 text-sm font-bold";
 
 // "+" button next to the tag input
+
 export const iconAddButton =
-  "w-[46px] shrink-0 cursor-pointer rounded-xl border text-[22px] text-white transition focus:outline-none focus:ring-2 focus:ring-emerald-400/50 border-[#065F46] bg-[#065F46] hover:bg-[#047857] dark:border-emerald-400/60 dark:bg-gradient-to-r dark:from-[#059669] dark:to-[#10B981] dark:hover:from-[#10B981] dark:hover:to-[#34D399]";
+  "w-[46px] shrink-0 cursor-pointer rounded-xl border text-[22px] text-white transition focus:outline-none focus:ring-2 focus:ring-[#187A63]/40 border-[#187A63] bg-[#187A63] hover:bg-[#146B58] dark:border-[#D6A85C]/50 dark:bg-[#187A63] dark:hover:bg-[#209579]";
 
 /* ---------- Form controls ---------- */
 
 export const input =
-  "w-full min-w-0 rounded-xl border px-3.5 py-3 text-sm outline-none transition focus:ring-2 border-slate-200 bg-slate-50 text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:ring-emerald-500/20 dark:border-white/10 dark:bg-[#0A2025] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-emerald-400 dark:focus:ring-emerald-400/20";
+  "w-full min-w-0 rounded-xl border px-3.5 py-3 text-sm outline-none transition focus:ring-2 border-[#DFEAE3] bg-[#F8FBF8] text-[#173D34] placeholder:text-[#94A69C] focus:border-[#187A63] focus:ring-[#187A63]/15 dark:border-white/10 dark:bg-[#0B2924] dark:text-white dark:placeholder:text-[#829B90] dark:focus:border-[#D6A85C] dark:focus:ring-[#D6A85C]/15";
 
-export const optionClass = "bg-white text-slate-900 dark:bg-[#0A2025] dark:text-white";
+export const optionClass =
+  "bg-white text-[#173D34] dark:bg-[#0B2924] dark:text-white";
 
 export const searchWrap =
-  "flex min-w-[220px] flex-1 items-center gap-3 rounded-2xl border px-4 transition focus-within:ring-2 border-slate-200 bg-white focus-within:border-emerald-500 focus-within:ring-emerald-500/20 dark:border-white/10 dark:bg-[#0A2025]/80 dark:focus-within:border-emerald-400 dark:focus-within:ring-emerald-400/20";
+  "flex min-w-[220px] flex-1 items-center gap-3 rounded-2xl border px-4 transition focus-within:ring-2 border-[#DFEAE3] bg-white focus-within:border-[#187A63] focus-within:ring-[#187A63]/15 dark:border-white/10 dark:bg-[#0B2924]/80 dark:focus-within:border-[#D6A85C] dark:focus-within:ring-[#D6A85C]/15";
 
 export const checkLabel =
-  "flex cursor-pointer items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition border-slate-200 bg-white text-slate-700 has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50 dark:border-white/10 dark:bg-white/5 dark:text-slate-100 dark:has-[:checked]:border-emerald-400/60 dark:has-[:checked]:bg-emerald-500/15";
+  "flex cursor-pointer items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition border-[#DFEAE3] bg-white text-[#40534A] has-[:checked]:border-[#187A63] has-[:checked]:bg-[#E9F5EF] dark:border-white/10 dark:bg-white/5 dark:text-[#E9F5EF] dark:has-[:checked]:border-[#D6A85C]/60 dark:has-[:checked]:bg-[#D6A85C]/10";
 
 export const dropZone =
-  "flex min-h-[150px] cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed p-6 text-center transition border-slate-300 bg-slate-50 text-slate-800 focus-within:border-emerald-500 hover:border-emerald-500 dark:border-white/20 dark:bg-white/5 dark:text-white dark:focus-within:border-emerald-400 dark:hover:border-emerald-400";
+  "flex min-h-[150px] cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed p-6 text-center transition border-[#C9D9CE] bg-[#F8FBF8] text-[#40534A] focus-within:border-[#187A63] hover:border-[#187A63] dark:border-white/20 dark:bg-white/5 dark:text-white dark:focus-within:border-[#D6A85C] dark:hover:border-[#D6A85C]";
 
 /* ---------- Chips, thumbnails, misc ---------- */
 
 export const chip =
-  "border border-slate-200 bg-slate-50 text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-[#CBEADE]";
+  "border border-[#DFEAE3] bg-[#F5F8F5] text-[#64796E] dark:border-white/10 dark:bg-white/5 dark:text-[#CBEADE]";
 
 export const tagPill =
-  "border border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-400/40 dark:bg-emerald-500/15 dark:text-emerald-50";
+  "border border-[#B8D9C6] bg-[#E9F5EF] text-[#123C35] dark:border-[#D6A85C]/40 dark:bg-[#D6A85C]/10 dark:text-[#F2D9A8]";
 
 export const thumbCard =
-  "overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 dark:border-white/10 dark:bg-[#0A2025]";
+  "overflow-hidden rounded-2xl border border-[#DFEAE3] bg-[#F8FBF8] dark:border-white/10 dark:bg-[#0B2924]";
 
 export const thumbCardNew =
-  "overflow-hidden rounded-2xl border border-emerald-400/60 bg-emerald-50 dark:border-emerald-400/40 dark:bg-[#0A2025]";
+  "overflow-hidden rounded-2xl border border-[#187A63]/40 bg-[#E9F5EF] dark:border-[#D6A85C]/40 dark:bg-[#0B2924]";
 
 export const imageBg =
-  "bg-gradient-to-br from-slate-100 to-slate-200 dark:from-[#16403B] dark:to-[#0B2A2C]";
+  "bg-gradient-to-br from-[#F1F6F2] to-[#DFEAE3] dark:from-[#17483D] dark:to-[#0B2924]";
 
 export const roundImageButton =
-  "grid cursor-pointer place-items-center rounded-full bg-white/95 text-slate-800 shadow-md transition hover:bg-emerald-500 hover:text-white focus:outline-none focus:ring-2 focus:ring-emerald-400";
+  "grid cursor-pointer place-items-center rounded-full bg-white/95 text-[#173D34] shadow-md transition hover:bg-[#187A63] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#187A63]/40";
 
 export const spinner =
-  "animate-spin rounded-full border-4 border-slate-200 border-t-emerald-500 dark:border-white/10 dark:border-t-emerald-400";
+  "animate-spin rounded-full border-4 border-[#DFEAE3] border-t-[#187A63] dark:border-white/10 dark:border-t-[#D6A85C]";
 
 export const errorBadge =
   "grid place-items-center rounded-full text-xl font-bold bg-rose-100 text-rose-600 dark:bg-rose-500/10 dark:text-rose-300";
 
 export const featuredBadge =
-  "inline-flex items-center gap-1 rounded-full bg-amber-400 text-amber-950 font-bold shadow-md";
+  "inline-flex items-center gap-1 rounded-full bg-[#D6A85C] text-[#123C35] font-bold shadow-md";
 
-export const stockOk = "bg-emerald-100 text-emerald-800";
-export const stockOut = "bg-rose-100 text-rose-700";
+export const stockOk =
+  "bg-[#E0F2E8] text-[#187A63]";
+
+export const stockOut =
+  "bg-rose-100 text-rose-700";
 
 export const backdrop =
-  "fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-slate-900/50 p-4 backdrop-blur-md dark:bg-black/70";
+  "fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[#123C35]/50 p-4 backdrop-blur-md dark:bg-black/75";
 
-/* ---------- Stat cards (green / purple / orange / pink) ---------- */
+/* ---------- Stat cards ---------- */
 
 export const statTones = {
   green: {
-    card: "border-emerald-200 bg-gradient-to-br from-[#D1FAE5] to-[#B5F0D3] dark:border-emerald-400/40 dark:from-[#0B4A3A] dark:to-[#08262A] dark:shadow-[0_0_24px_rgba(16,185,129,0.16)]",
-    icon: "bg-[#10B981] text-white",
-    badge: "bg-emerald-200/70 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300",
-    bar: "from-[#10B981] to-[#34D399]",
+    card: "border-[#C9E3D4] bg-gradient-to-br from-[#E9F5EF] to-[#CDE8D8] dark:border-emerald-400/30 dark:from-[#17483D] dark:to-[#0B2924] dark:shadow-[0_0_24px_rgba(24,122,99,0.16)]",
+    icon: "bg-[#187A63] text-white",
+    badge: "bg-[#D1E9DA] text-[#146B58] dark:bg-emerald-500/15 dark:text-emerald-300",
+    bar: "from-[#187A63] to-[#52A88B]",
   },
+
   purple: {
-    card: "border-violet-200 bg-gradient-to-br from-[#EDE9FE] to-[#DDD6FE] dark:border-violet-400/30 dark:from-[#1E1B4B] dark:to-[#111631] dark:shadow-[0_0_24px_rgba(139,92,246,0.14)]",
+    card: "border-violet-200 bg-gradient-to-br from-[#F2EEFC] to-[#E6DFFA] dark:border-violet-400/30 dark:from-[#29213F] dark:to-[#151326] dark:shadow-[0_0_24px_rgba(139,92,246,0.12)]",
     icon: "bg-[#8B5CF6] text-white",
-    badge: "bg-emerald-200/70 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300",
+    badge: "bg-violet-100 text-violet-800 dark:bg-violet-500/15 dark:text-violet-300",
     bar: "from-[#8B5CF6] to-[#A78BFA]",
   },
+
   orange: {
-    card: "border-amber-200 bg-gradient-to-br from-[#FEF0D5] to-[#FDDFA9] dark:border-amber-400/40 dark:from-[#3B2A10] dark:to-[#1C1A14] dark:shadow-[0_0_24px_rgba(245,158,11,0.14)]",
-    icon: "bg-[#F59E0B] text-white",
-    badge: "bg-emerald-200/70 text-emerald-800 dark:bg-amber-500/15 dark:text-amber-300",
-    bar: "from-[#F59E0B] to-[#FBBF24]",
+    card: "border-amber-200 bg-gradient-to-br from-[#FFF5E4] to-[#FBE7C5] dark:border-amber-400/30 dark:from-[#3A2D18] dark:to-[#201A10] dark:shadow-[0_0_24px_rgba(214,168,92,0.12)]",
+    icon: "bg-[#C58A2B] text-white",
+    badge: "bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300",
+    bar: "from-[#D6A85C] to-[#F0C36D]",
   },
+
   pink: {
-    card: "border-pink-200 bg-gradient-to-br from-[#FCE7F3] to-[#FBCFE8] dark:border-pink-400/30 dark:from-[#3A1527] dark:to-[#1F1319] dark:shadow-[0_0_24px_rgba(236,72,153,0.14)]",
-    icon: "bg-[#EC4899] text-white",
-    badge: "bg-pink-200/70 text-rose-600 dark:bg-rose-500/15 dark:text-rose-300",
-    bar: "from-[#EC4899] to-[#F472B6]",
+    card: "border-pink-200 bg-gradient-to-br from-[#FCEEF5] to-[#F8DCEB] dark:border-pink-400/30 dark:from-[#3A1D2D] dark:to-[#20131B] dark:shadow-[0_0_24px_rgba(236,72,153,0.12)]",
+    icon: "bg-[#DB6A9F] text-white",
+    badge: "bg-pink-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300",
+    bar: "from-[#DB6A9F] to-[#F09BC1]",
   },
 };
