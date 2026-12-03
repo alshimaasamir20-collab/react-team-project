@@ -22,6 +22,8 @@
   --mint-mist: #E9F5EF;
   --warm-cream: #FFFDF7;
   --soft-gold: #D6A85C;
+  --brand-color: #187A63;
+
 
   --page-bg: #FFFDF7;
   --page-text: #123C35;
@@ -29,6 +31,8 @@
 
   --card-bg: #ffffff;
   --card-border: #E9F5EF;
+    --card-hover-border: rgba(24, 122, 99, 0.35);
+
 
   --sidebar-bg: #FFFDF7;
   --sidebar-text: #374151;
@@ -38,6 +42,20 @@
 
   --primary-btn: #187A63;
   --primary-btn-hover: #146b58;
+
+
+  --text-primary: #123C35;
+  --text-secondary: #5F7D75;
+  
+
+
+  --panel-bg: #0D2D29;
+  --panel-border: #24564C;
+
+  --progress-bg: #173D37;
+
+  --success-color: #8DD9BE;
+  --warning-color: #D6A85C;
 
   --accent: #D6A85C;
 
@@ -53,15 +71,23 @@ html.dark {
   --page-bg: #123C35;
   --page-text: #FFFDF7;
   --muted-text: #cbd5e1;
+    --brand-color: #D6A85C;
+    --mint-mist: #17433B;
+
 
   --card-bg: #17483d;
   --card-border: #2a6155;
+    --card-hover-border: rgba(141, 217, 190, 0.4);
+
 
   --sidebar-bg: #123C35;
   --sidebar-text: #E9F5EF;
 
   --navbar-bg: #187A63;
   --navbar-text: #FFFDF7;
+
+    --text-primary: #E9F5EF;
+  --text-secondary: #B8D5CC;
 
   --primary-btn: #187A63;
   --primary-btn-hover: #209579;

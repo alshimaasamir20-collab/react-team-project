@@ -215,9 +215,9 @@ function Users() {
   // Loading
   if (loading) {
     return (
-      <div className={`min-h-screen p-8 ${darkMode ? "bg-[#020914] text-[#E9F5EF]" : "bg-[#F8FAFC] text-[#123C35]"}`}>
-        <div className={`rounded-3xl border p-8 shadow-sm ${darkMode ? "border-[#173D37] bg-[#061B1B]" : "border-[#DCEFE6] bg-[#EDF7F2]"}`}>
-          <p className={`font-semibold ${darkMode ? "text-[#E9F5EF]" : "text-[#123C35]"}`}>Loading users...</p>
+      <div className={`min-h-screen p-8 `}>
+        <div className={`rounded-3xl border p-8 shadow-sm bg-[var[--card-bg]] border-[var(--card-border)]`}>
+          <p className={`font-semibold text-[var(--text-primary)]`}>Loading users...</p>
         </div>
       </div>
     );
@@ -238,27 +238,27 @@ function Users() {
   }
 
   return (
-    <div className={`min-h-screen p-4 md:p-7 ${darkMode ? "bg-[#020914]" : "bg-[#F8FAFC]"}`}>
+    <div className={`min-h-screen p-4 md:p-7 "}`}>
       {/* Outer wrapper blends into the page background */}
-      <div className={`mx-auto max-w-[1660px] p-0 ${darkMode ? "bg-[#020914]" : "bg-[#F8FAFC]"}`}>
+      <div className={`mx-auto max-w-[1660px] p-0 `}>
         {/* Main dashboard canvas */}
-        <div className={`relative mx-auto overflow-hidden rounded-[30px] border p-5 shadow-[0_8px_30px_rgba(18,60,53,0.08)] md:p-8 ${darkMode ? "border-[#173D37] bg-[#061B1B]" : "border-[#DCEFE6] bg-[#EDF7F2]"}`}>
+        <div className={`relative mx-auto overflow-hidden rounded-[30px] border p-5 shadow-[0_8px_30px_rgba(18,60,53,0.08)] md:p-8 `}>
           <div className="relative z-10">
         {/* Page Header - matching Products page */}
-        <section className="relative mb-7 flex flex-col gap-6 overflow-hidden rounded-[28px] border border-[#24564C] bg-gradient-to-r from-[#174F43] via-[#123C35] to-[#123C35] p-7 text-white shadow-[0_12px_24px_rgba(0,0,0,0.18)] md:flex-row md:items-center md:justify-between md:px-9 md:py-8">
+        <section className="relative mb-7 flex flex-col gap-6 overflow-hidden rounded-[28px] border bg-[var(--card-bg) border[var(card-border)]]  md:flex-row md:items-center md:justify-between md:px-9 md:py-8">
           <div className="relative z-10 flex items-center gap-5">
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-[#D6A85C]/30 bg-[#187A63]/40 text-3xl text-[#D6A85C]">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border  bg-[var(--mint-mist)] text-3xl text-[var(--brand-color)]">
               ♙
             </div>
             <div>
-              <p className="text-xs font-extrabold tracking-[3px] text-[#D6A85C]">NEXORA · USER DASHBOARD</p>
+              <p className="text-xs font-extrabold tracking-[3px] text-[var(--brand-color)]">NEXORA · USER DASHBOARD</p>
               <h1 className="mt-2 text-3xl font-extrabold tracking-tight md:text-4xl">Users</h1>
-              <p className="mt-1 text-sm text-[#E9F5EF] md:text-base">Manage users, roles, and account status.</p>
+              <p className="mt-1 text-sm text-[var(--muted-text)] md:text-base">Manage users, roles, and account status.</p>
             </div>
           </div>
           <button
             onClick={() => { setShowAddForm((prev) => !prev); setFormError(""); }}
-            className="relative z-10 inline-flex items-center justify-center gap-3 self-start rounded-2xl border border-[#D6A85C]/25 bg-[#187A63] px-7 py-4 font-bold text-white shadow-[0_8px_18px_rgba(0,0,0,0.18)] transition hover:-translate-y-1 hover:brightness-110 md:self-center"
+            className="relative z-10 inline-flex items-center justify-center gap-3 self-start rounded-2xl border bg-[var(--primary-btn)] px-7 py-4 font-bold text-white shadow-[0_8px_18px_rgba(0,0,0,0.18)] transition hover:-translate-y-1 hover:brightness-110 md:self-center"
           >
             <span className="text-2xl leading-none">{showAddForm ? "−" : "+"}</span>
             {showAddForm ? "Close Form" : "Add User"}
@@ -271,14 +271,14 @@ function Users() {
             const accents = ["#187A63", "#D6A85C", "#E9F5EF", "#D6A85C"];
             const ratios = [100, users.length ? Math.round((stat.value / users.length) * 100) : 0, users.length ? Math.round((stat.value / users.length) * 100) : 0, users.length ? Math.round((stat.value / users.length) * 100) : 0];
             return (
-              <div key={stat.title} className="relative overflow-hidden rounded-[22px] border border-[#244B43] bg-gradient-to-br from-[#123C35] to-[#0D302B] p-6 text-white shadow-[0_10px_18px_rgba(18,60,53,0.18)]">
+              <div key={stat.title} className="relative overflow-hidden rounded-[22px] border bg-[var(--card-bg) border-[var(--card-border)]] p-6 text-[var(--text-primary)] shadow-[0_10px_18px_rgba(18,60,53,0.18)]">
                 <div className="absolute inset-x-0 top-0 h-1" style={{ backgroundColor: accents[index] }} />
                 <div className="flex items-center justify-between">
                   <div className="flex h-14 w-14 items-center justify-center rounded-2xl text-2xl text-[#123C35] shadow-sm" style={{ backgroundColor: accents[index] }}>{stat.icon}</div>
-                  <span className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold text-[#E9F5EF]">{index === 0 ? "ALL" : `${ratios[index]}%`}</span>
+                  <span className="rounded-full bg-[var(--card-border)] px-3 py-1.5 text-xs font-bold text-[var(--text-primary)">{index === 0 ? "ALL" : `${ratios[index]}%`}</span>
                 </div>
-                <h2 className="mt-7 text-4xl font-extrabold tracking-tight text-white">{stat.value}</h2>
-                <p className="mt-1 text-sm font-semibold text-[#E9F5EF]">{stat.title}</p>
+                <h2 className="mt-7 text-4xl font-extrabold tracking-tight text-[var(--text-primary)">{stat.value}</h2>
+                <p className="mt-1 text-sm font-semibold text-[var(--text-primary)">{stat.title}</p>
                 <div className="mt-5 h-1.5 overflow-hidden rounded-full bg-white/10">
                   <div className="h-full rounded-full" style={{ width: `${ratios[index]}%`, backgroundColor: accents[index] }} />
                 </div>
@@ -334,13 +334,13 @@ function Users() {
         )}
 
         {/* Search Toolbar */}
-        <section className="mb-7 flex flex-col gap-3 rounded-[22px] border border-[#244B43] bg-gradient-to-r from-[#123C35] to-[#0D302B] p-5 shadow-[0_10px_18px_rgba(18,60,53,0.16)] md:flex-row md:items-center">
+        <section className="mb-7 flex flex-col gap-3 rounded-[22px] border bg-[var(--card-bg) border-[var(card-border)]] p-5 shadow-[0_10px_18px_rgba(18,60,53,0.16)] md:flex-row md:items-center">
           <div className="relative min-w-0 flex-1">
-            <span className="absolute left-5 top-1/2 -translate-y-1/2 text-xl text-[#D6A85C]">⌕</span>
-            <input type="text" placeholder="Search users, emails, roles..." value={search} onChange={(e) => setSearch(e.target.value)} className="w-full rounded-xl border border-[#187A63] bg-[#123C35] py-4 pl-12 pr-5 text-sm text-white outline-none placeholder:text-[#E9F5EF] focus:border-[#D6A85C] focus:ring-2 focus:ring-[#D6A85C]/20" />
+            <span className="absolute left-5 top-1/2 -translate-y-1/2 text-xl text-[var(--brand-color)]">⌕</span>
+            <input type="text" placeholder="Search users, emails, roles..." value={search} onChange={(e) => setSearch(e.target.value)} className="w-full rounded-xl border  py-4 pl-12 pr-5 text-sm text-[var(--text-secondary)] outline-none placeholder:text-[var(--text-secondary)] focus:border-[var(card-border)] focus:ring-2 focus:ring-[#D6A85C]/20" />
           </div>
           <div className="flex gap-3">
-            <div className="flex items-center rounded-xl border border-[#187A63] px-4 py-3 text-sm font-semibold text-[#E9F5EF]">{filteredUsers.length} users</div>
+            <div className="flex items-center rounded-xl border border-[#187A63] px-4 py-3 text-sm font-semibold text-[var(--text-secondary)]">{filteredUsers.length} users</div>
             <button onClick={fetchUsers} className="rounded-xl bg-[#187A63] px-5 py-3 text-sm font-bold text-white transition hover:brightness-110">↻ Refresh</button>
           </div>
         </section>
@@ -356,7 +356,7 @@ function Users() {
           </div>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[750px] text-left">
-              <thead className="bg-[#123C35] text-sm text-[#FFFDF7]">
+              <thead className="bg-[var(--mint-mist)] text-sm ">
                 <tr>
                   <th className="px-6 py-4 font-bold">User</th>
                   <th className="px-6 py-4 font-bold">Role</th>
@@ -366,7 +366,7 @@ function Users() {
               </thead>
               <tbody>
                 {filteredUsers.length > 0 ? filteredUsers.map((user) => (
-                  <tr key={user._id} className={`border-t transition ${darkMode ? "border-[#24564C] hover:bg-[#17433B]" : "border-[#E9F5EF] hover:bg-[#F0F8F3]"}`}>
+                  <tr key={user._id} className={`border-t transition ${darkMode ? "border-[#24564C] hover:bg-[var(--mint-mist)]" : "border-[#E9F5EF] hover:bg-[#F0F8F3]"}`}>
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
                         {user.avatar ? <img src={user.avatar} alt={user.username} className="h-11 w-11 rounded-full object-cover" /> : <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#D6A85C] text-lg font-extrabold text-[#123C35]">{user.username?.charAt(0).toUpperCase() || "U"}</div>}

@@ -21,7 +21,7 @@ function Navbar({ onMenuClick }) {
   };
 
   return (
-    <header className="sticky top-0 z-50 flex h-16 items-center justify-between gap-2 bg-[#123C35] px-3 text-white shadow-md sm:px-6">
+    <header className="sticky top-0 z-50 flex h-16 items-center justify-between gap-2 bg-[var(--navbar-bg)] text-[var(--navbar-text)] px-3 shadow-md sm:px-6">
       <div className="flex min-w-0 items-center gap-3">
         <button
           onClick={onMenuClick}
